@@ -1,0 +1,93 @@
+{
+  "scan": "exact_snf_formal_quotient",
+  "results": [
+    {
+      "d": 44,
+      "prime_factors": [
+        2,
+        11
+      ],
+      "rank_B_d": 33,
+      "invariant_factors": [
+        2
+      ],
+      "quotient_order": 2,
+      "group_structure": "Z/2Z",
+      "elapsed_s": 2.49
+    },
+    {
+      "d": 51,
+      "prime_factors": [
+        3,
+        17
+      ],
+      "rank_B_d": 34,
+      "invariant_factors": [
+        2
+      ],
+      "quotient_order": 2,
+      "group_structure": "Z/2Z",
+      "elapsed_s": 2.46
+    },
+    {
+      "d": 52,
+      "prime_factors": [
+        2,
+        13
+      ],
+      "rank_B_d": 39,
+      "invariant_factors": [
+        2
+      ],
+      "quotient_order": 2,
+      "group_structure": "Z/2Z",
+      "elapsed_s": 1.92
+    },
+    {
+      "d": 55,
+      "prime_factors": [
+        5,
+        11
+      ],
+      "rank_B_d": 34,
+      "invariant_factors": [
+        2
+      ],
+      "quotient_order": 2,
+      "group_structure": "Z/2Z",
+      "elapsed_s": 1.65
+    },
+    {
+      "d": 66,
+      "prime_factors": [
+        2,
+        3,
+        11
+      ],
+      "rank_B_d": 55,
+      "invariant_factors": [
+        2,
+        2
+      ],
+      "quotient_order": 4,
+      "group_structure": "Z/2Z \u2295 Z/2Z",
+      "elapsed_s": 5.81
+    },
+    {
+      "d": 70,
+      "prime_factors": [
+        2,
+        5,
+        7
+      ],
+      "rank_B_d": 57,
+      "invariant_factors": [
+        2,
+        2
+      ],
+      "quotient_order": 4,
+      "group_structure": "Z/2Z \u2295 Z/2Z",
+      "elapsed_s": 10.1
+    }
+  ]
+}

@@ -52,6 +52,17 @@ The directory `experiments/diagnostics/` archives standalone empirical and forma
 
 ---
 
+## Frontier Computational Scans (`experiments/frontier/`)
+
+The directory `experiments/frontier/` archives standalone empirical and computational scan datasets exploring formal-lattice quotients and CRT–QR parameter families beyond the core finite-range suite (archived as computational exploration data rather than general formal theorems):
+
+- **Composite Degrees $65 \le d \le 120$ (`frontier_d65_120_scan.json`, $44$ degrees)**: Rational deficiency satisfies $\delta_{\mathbb{Q}}(d) = 0$ across all $44$ tested composite degrees, while $\mathbb{F}_2$ quotient dimension $\dim_{\mathbb{F}_2}\!\bigl(\mathfrak{B}_d / (G_{\mathrm{std}}(d) + 2\mathfrak{B}_d)\bigr) \ge 2$ occurs for $3$-prime-factor degrees.
+- **Exact SNF of $Q_d = \mathfrak{B}_d / G_{\mathrm{std}}(d)$ (`frontier_snf_quotients.json`)**: Exact Smith Normal Form yields $Q_d \cong \mathbb{Z}/2\mathbb{Z}$ for $d \in \{44, 51, 52, 55\}$ and $Q_d \cong (\mathbb{Z}/2\mathbb{Z})^2$ for $d \in \{66, 70\}$.
+- **Old vs. New Mod-$2$ Decomposition (`frontier_old_new_atoms_d150_210.json`, $4 \le d \le 150$ plus $d = 210$)**: Across the scanned range, all primitive (`NEW > 0`) mod-$2$ obstructions occur exclusively at $2$-prime atomic degrees $pq$ and $4p$, with zero primitive $3$-prime or $4$-prime obstructions observed.
+- **Doubly-Infinite $(q, p)$ CRT–QR Family & $d = 4p$ Atomic Scan (`frontier_qp_doubly_infinite_scan.json`, `frontier_d4p_atomic_scan.json`)**: For $(q, p)$ with $q \equiv 5 \pmod 8$, $p \equiv 3 \pmod 4$, and biquadratic symbol $(p/q)_4 = 1$, $33/33$ verified pairs satisfy Claims A–F with multiset orbit size $8$, parity $w = 1$, and odd $\Delta q = h(-qp)/4$; additionally, $d = 4p$ ($p \equiv 1 \pmod 8$) yields $12/12$ pairs with $2$-valued $\chi_{-4p}$ character dependence and $\Delta q = h(-4p)/2$.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -78,15 +89,22 @@ fermat-crt-qr-hodge-5p/
 │   ├── target_spec.json
 │   └── cm_curve_models.py
 └── experiments/
-    └── diagnostics/
+    ├── diagnostics/
+    │   ├── CHECKSUMS.sha256
+    │   ├── formal_lattice_44_51_52_55.json
+    │   ├── pilotA_5p_asymptotics_1e6.json
+    │   ├── pilotA_5p_asymptotics_1e6.png
+    │   ├── pilotB_qp_family_scan.json
+    │   ├── run_pilotA_5p_asymptotics.py
+    │   ├── run_pilotB_qp_family_scan.py
+    │   └── verify_formal_lattice_44_51_52_55.py
+    └── frontier/
         ├── CHECKSUMS.sha256
-        ├── formal_lattice_44_51_52_55.json
-        ├── pilotA_5p_asymptotics_1e6.json
-        ├── pilotA_5p_asymptotics_1e6.png
-        ├── pilotB_qp_family_scan.json
-        ├── run_pilotA_5p_asymptotics.py
-        ├── run_pilotB_qp_family_scan.py
-        └── verify_formal_lattice_44_51_52_55.py
+        ├── frontier_d4p_atomic_scan.json
+        ├── frontier_d65_120_scan.json
+        ├── frontier_old_new_atoms_d150_210.json
+        ├── frontier_qp_doubly_infinite_scan.json
+        └── frontier_snf_quotients.json
 ```
 
 ---

@@ -1,0 +1,596 @@
+{
+  "scan": "frontier_composite_65_to_120",
+  "d_min": 65,
+  "d_max": 120,
+  "num_degrees": 44,
+  "q_deficiency_degrees": [],
+  "f2_quotient_distribution": {
+    "0": 1,
+    "1": 33,
+    "2": 7,
+    "3": 3
+  },
+  "results": [
+    {
+      "d": 65,
+      "prime_factors": [
+        5,
+        13
+      ],
+      "phi_d": 48,
+      "dim_B_Q": 40,
+      "dim_G_std_Q": 40,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 66,
+      "prime_factors": [
+        2,
+        3,
+        11
+      ],
+      "phi_d": 20,
+      "dim_B_Q": 55,
+      "dim_G_std_Q": 55,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 2,
+      "non_std_examples": []
+    },
+    {
+      "d": 68,
+      "prime_factors": [
+        2,
+        17
+      ],
+      "phi_d": 32,
+      "dim_B_Q": 51,
+      "dim_G_std_Q": 51,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 69,
+      "prime_factors": [
+        3,
+        23
+      ],
+      "phi_d": 44,
+      "dim_B_Q": 46,
+      "dim_G_std_Q": 46,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 70,
+      "prime_factors": [
+        2,
+        5,
+        7
+      ],
+      "phi_d": 24,
+      "dim_B_Q": 57,
+      "dim_G_std_Q": 57,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 2,
+      "non_std_examples": []
+    },
+    {
+      "d": 72,
+      "prime_factors": [
+        2,
+        3
+      ],
+      "phi_d": 24,
+      "dim_B_Q": 59,
+      "dim_G_std_Q": 59,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 74,
+      "prime_factors": [
+        2,
+        37
+      ],
+      "phi_d": 36,
+      "dim_B_Q": 55,
+      "dim_G_std_Q": 55,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 75,
+      "prime_factors": [
+        3,
+        5
+      ],
+      "phi_d": 40,
+      "dim_B_Q": 54,
+      "dim_G_std_Q": 54,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 76,
+      "prime_factors": [
+        2,
+        19
+      ],
+      "phi_d": 36,
+      "dim_B_Q": 57,
+      "dim_G_std_Q": 57,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 77,
+      "prime_factors": [
+        7,
+        11
+      ],
+      "phi_d": 60,
+      "dim_B_Q": 46,
+      "dim_G_std_Q": 46,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 78,
+      "prime_factors": [
+        2,
+        3,
+        13
+      ],
+      "phi_d": 24,
+      "dim_B_Q": 65,
+      "dim_G_std_Q": 65,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 2,
+      "non_std_examples": []
+    },
+    {
+      "d": 80,
+      "prime_factors": [
+        2,
+        5
+      ],
+      "phi_d": 32,
+      "dim_B_Q": 63,
+      "dim_G_std_Q": 63,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 81,
+      "prime_factors": [
+        3
+      ],
+      "phi_d": 54,
+      "dim_B_Q": 53,
+      "dim_G_std_Q": 53,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 0,
+      "non_std_examples": []
+    },
+    {
+      "d": 82,
+      "prime_factors": [
+        2,
+        41
+      ],
+      "phi_d": 40,
+      "dim_B_Q": 61,
+      "dim_G_std_Q": 61,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 84,
+      "prime_factors": [
+        2,
+        3,
+        7
+      ],
+      "phi_d": 24,
+      "dim_B_Q": 71,
+      "dim_G_std_Q": 71,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 3,
+      "non_std_examples": []
+    },
+    {
+      "d": 85,
+      "prime_factors": [
+        5,
+        17
+      ],
+      "phi_d": 64,
+      "dim_B_Q": 52,
+      "dim_G_std_Q": 52,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 86,
+      "prime_factors": [
+        2,
+        43
+      ],
+      "phi_d": 42,
+      "dim_B_Q": 64,
+      "dim_G_std_Q": 64,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 87,
+      "prime_factors": [
+        3,
+        29
+      ],
+      "phi_d": 56,
+      "dim_B_Q": 58,
+      "dim_G_std_Q": 58,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 88,
+      "prime_factors": [
+        2,
+        11
+      ],
+      "phi_d": 40,
+      "dim_B_Q": 67,
+      "dim_G_std_Q": 67,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 90,
+      "prime_factors": [
+        2,
+        3,
+        5
+      ],
+      "phi_d": 24,
+      "dim_B_Q": 77,
+      "dim_G_std_Q": 77,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 2,
+      "non_std_examples": []
+    },
+    {
+      "d": 91,
+      "prime_factors": [
+        7,
+        13
+      ],
+      "phi_d": 72,
+      "dim_B_Q": 54,
+      "dim_G_std_Q": 54,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 92,
+      "prime_factors": [
+        2,
+        23
+      ],
+      "phi_d": 44,
+      "dim_B_Q": 69,
+      "dim_G_std_Q": 69,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 93,
+      "prime_factors": [
+        3,
+        31
+      ],
+      "phi_d": 60,
+      "dim_B_Q": 62,
+      "dim_G_std_Q": 62,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 94,
+      "prime_factors": [
+        2,
+        47
+      ],
+      "phi_d": 46,
+      "dim_B_Q": 70,
+      "dim_G_std_Q": 70,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 95,
+      "prime_factors": [
+        5,
+        19
+      ],
+      "phi_d": 72,
+      "dim_B_Q": 58,
+      "dim_G_std_Q": 58,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 96,
+      "prime_factors": [
+        2,
+        3
+      ],
+      "phi_d": 32,
+      "dim_B_Q": 79,
+      "dim_G_std_Q": 79,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 98,
+      "prime_factors": [
+        2,
+        7
+      ],
+      "phi_d": 42,
+      "dim_B_Q": 76,
+      "dim_G_std_Q": 76,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 99,
+      "prime_factors": [
+        3,
+        11
+      ],
+      "phi_d": 60,
+      "dim_B_Q": 68,
+      "dim_G_std_Q": 68,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 100,
+      "prime_factors": [
+        2,
+        5
+      ],
+      "phi_d": 40,
+      "dim_B_Q": 79,
+      "dim_G_std_Q": 79,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 102,
+      "prime_factors": [
+        2,
+        3,
+        17
+      ],
+      "phi_d": 32,
+      "dim_B_Q": 85,
+      "dim_G_std_Q": 85,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 2,
+      "non_std_examples": []
+    },
+    {
+      "d": 104,
+      "prime_factors": [
+        2,
+        13
+      ],
+      "phi_d": 48,
+      "dim_B_Q": 79,
+      "dim_G_std_Q": 79,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 105,
+      "prime_factors": [
+        3,
+        5,
+        7
+      ],
+      "phi_d": 48,
+      "dim_B_Q": 80,
+      "dim_G_std_Q": 80,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 3,
+      "non_std_examples": []
+    },
+    {
+      "d": 106,
+      "prime_factors": [
+        2,
+        53
+      ],
+      "phi_d": 52,
+      "dim_B_Q": 79,
+      "dim_G_std_Q": 79,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 108,
+      "prime_factors": [
+        2,
+        3
+      ],
+      "phi_d": 36,
+      "dim_B_Q": 89,
+      "dim_G_std_Q": 89,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 110,
+      "prime_factors": [
+        2,
+        5,
+        11
+      ],
+      "phi_d": 40,
+      "dim_B_Q": 89,
+      "dim_G_std_Q": 89,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 2,
+      "non_std_examples": []
+    },
+    {
+      "d": 111,
+      "prime_factors": [
+        3,
+        37
+      ],
+      "phi_d": 72,
+      "dim_B_Q": 74,
+      "dim_G_std_Q": 74,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 112,
+      "prime_factors": [
+        2,
+        7
+      ],
+      "phi_d": 48,
+      "dim_B_Q": 87,
+      "dim_G_std_Q": 87,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 114,
+      "prime_factors": [
+        2,
+        3,
+        19
+      ],
+      "phi_d": 36,
+      "dim_B_Q": 95,
+      "dim_G_std_Q": 95,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 2,
+      "non_std_examples": []
+    },
+    {
+      "d": 115,
+      "prime_factors": [
+        5,
+        23
+      ],
+      "phi_d": 88,
+      "dim_B_Q": 70,
+      "dim_G_std_Q": 70,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 116,
+      "prime_factors": [
+        2,
+        29
+      ],
+      "phi_d": 56,
+      "dim_B_Q": 87,
+      "dim_G_std_Q": 87,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 117,
+      "prime_factors": [
+        3,
+        13
+      ],
+      "phi_d": 72,
+      "dim_B_Q": 80,
+      "dim_G_std_Q": 80,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 118,
+      "prime_factors": [
+        2,
+        59
+      ],
+      "phi_d": 58,
+      "dim_B_Q": 88,
+      "dim_G_std_Q": 88,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 119,
+      "prime_factors": [
+        7,
+        17
+      ],
+      "phi_d": 96,
+      "dim_B_Q": 70,
+      "dim_G_std_Q": 70,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 1,
+      "non_std_examples": []
+    },
+    {
+      "d": 120,
+      "prime_factors": [
+        2,
+        3,
+        5
+      ],
+      "phi_d": 32,
+      "dim_B_Q": 103,
+      "dim_G_std_Q": 103,
+      "rational_deficiency": 0,
+      "exact_f2_quotient_dim": 3,
+      "non_std_examples": []
+    }
+  ]
+}
