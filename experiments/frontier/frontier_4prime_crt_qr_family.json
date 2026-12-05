@@ -1,0 +1,51 @@
+{
+  "scan": "quadruple_infinite_4prime_crt_qr_family",
+  "results": [
+    {
+      "q": 5,
+      "p1": 11,
+      "p2": 59,
+      "p3": 71,
+      "d": 230395,
+      "m": 5075,
+      "L": 10150,
+      "w4_parity": 1,
+      "all_32_cosets_hodge_verified": true,
+      "q_values_4": {
+        "--": 2540,
+        "-+": 2539,
+        "+-": 2536,
+        "++": 2535
+      },
+      "dq_all": 4,
+      "h_all": 64,
+      "div_by_32": true,
+      "dq_qp3": 1,
+      "h_qp3": 4,
+      "elapsed_s": 0.47
+    },
+    {
+      "q": 5,
+      "p1": 31,
+      "p2": 59,
+      "p3": 71,
+      "d": 649295,
+      "m": 15225,
+      "L": 30450,
+      "w4_parity": 1,
+      "all_32_cosets_hodge_verified": true,
+      "q_values_4": {
+        "--": 7637,
+        "-+": 7636,
+        "+-": 7589,
+        "++": 7588
+      },
+      "dq_all": 48,
+      "h_all": 768,
+      "div_by_32": true,
+      "dq_qp3": 1,
+      "h_qp3": 4,
+      "elapsed_s": 1.21
+    }
+  ]
+}

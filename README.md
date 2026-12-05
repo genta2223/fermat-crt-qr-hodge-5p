@@ -59,7 +59,10 @@ The directory `experiments/frontier/` archives standalone empirical and computat
 - **Composite Degrees $65 \le d \le 120$ (`frontier_d65_120_scan.json`, $44$ degrees)**: Rational deficiency satisfies $\delta_{\mathbb{Q}}(d) = 0$ across all $44$ tested composite degrees, while $\mathbb{F}_2$ quotient dimension $\dim_{\mathbb{F}_2}\!\bigl(\mathfrak{B}_d / (G_{\mathrm{std}}(d) + 2\mathfrak{B}_d)\bigr) \ge 2$ occurs for $3$-prime-factor degrees.
 - **Exact SNF of $Q_d = \mathfrak{B}_d / G_{\mathrm{std}}(d)$ (`frontier_snf_quotients.json`)**: Exact Smith Normal Form yields $Q_d \cong \mathbb{Z}/2\mathbb{Z}$ for $d \in \{44, 51, 52, 55\}$ and $Q_d \cong (\mathbb{Z}/2\mathbb{Z})^2$ for $d \in \{66, 70\}$.
 - **Old vs. New Mod-$2$ Decomposition (`frontier_old_new_atoms_d150_210.json`, $4 \le d \le 150$ plus $d = 210$)**: Across the scanned range, all primitive (`NEW > 0`) mod-$2$ obstructions occur exclusively at $2$-prime atomic degrees $pq$ and $4p$, with zero primitive $3$-prime or $4$-prime obstructions observed.
-- **Doubly-Infinite $(q, p)$ CRT–QR Family & $d = 4p$ Atomic Scan (`frontier_qp_doubly_infinite_scan.json`, `frontier_d4p_atomic_scan.json`)**: For $(q, p)$ with $q \equiv 5 \pmod 8$, $p \equiv 3 \pmod 4$, and biquadratic symbol $(p/q)_4 = 1$, $33/33$ verified pairs satisfy Claims A–F with multiset orbit size $8$, parity $w = 1$, and odd $\Delta q = h(-qp)/4$; additionally, $d = 4p$ ($p \equiv 1 \pmod 8$) yields $12/12$ pairs with $2$-valued $\chi_{-4p}$ character dependence and $\Delta q = h(-4p)/2$.
+- **Doubly-Infinite $(q, p)$ CRT–QR Family & $d = 4p$ Atomic Scan (`frontier_qp_doubly_infinite_scan.json`, `frontier_d4p_atomic_scan.json`)**: For $(q, p)$ with $q \equiv 5 \pmod 8$, $p \equiv 3 \pmod 4$, and biquadratic symbol $(p/q)_4 = 1$: All 33 tested pairs satisfy the recorded Hodge, orbit, parity, and class-number identities. (Specifically, multiset orbit size $8$, parity $w = 1$, and odd $\Delta q = h(-qp)/4$; additionally, $d = 4p$ with $p \equiv 1 \pmod 8$ yields $12/12$ pairs with $2$-valued $\chi_{-4p}$ character dependence and $\Delta q = h(-4p)/2$.)
+- **Universal Distribution $\mathbb{F}_2$-Rank Scan (`frontier_omega4_universal_dist_scan.json`, $\omega(d) \in \{3, 4\}$, up to $d = 1155$)**: Observed $\dim_{\mathbb{F}_2}(Q_d / 2Q_d) = 2^{\omega(d)-1} - 1$ for $d \not\equiv 2 \pmod 4$ (giving $7$ at $d = 420, 840, 1155$) and $2^{\omega(d)-2}$ for $d \equiv 2 \pmod 4$ (giving $4$ at $d = 210, 330, 390, 630$), matching the Kubert–Sinnott 2-torsion rank pattern.
+- **Explicit 4-Prime Atomic ($w_4 = 1$) Positive Hodge Character Extraction (`frontier_4prime_atomic_extraction.json`, `frontier_cheat_machine_4prime_min.json`, `frontier_cheat_machine_d1155_lns.json`)**: Explicit 4-prime atomic ($w_4 = 1$) positive Hodge characters extracted at $d = 420$ (raw $L = 60$, compressed to multiplicity-free $L = 16$ via hybrid GPU/MILP) and $d = 1155$ (raw $L = 192$, compressed to $L = 146$ via CUDA affine projection + LNS MILP).
+- **Quadruple-Infinite 4-Prime CRT–QR Family (`frontier_4prime_crt_qr_family.json`)**: Quadruple-infinite 4-prime CRT-QR family $(q, p_1, p_2, p_3)$ under transitive tournament conditions: verified $(5, 11, 59, 71)$ ($d = 230{,}395, h(-d) = 64$) and $(5, 31, 59, 71)$ ($d = 649{,}295, h(-d) = 768$) across all 32 cosets, with $w_4 = 1$, 4-valued biquadratic descent, and $32 \mid h(-d)$.
 
 ---
 
@@ -100,9 +103,14 @@ fermat-crt-qr-hodge-5p/
     │   └── verify_formal_lattice_44_51_52_55.py
     └── frontier/
         ├── CHECKSUMS.sha256
+        ├── frontier_4prime_atomic_extraction.json
+        ├── frontier_4prime_crt_qr_family.json
+        ├── frontier_cheat_machine_4prime_min.json
+        ├── frontier_cheat_machine_d1155_lns.json
         ├── frontier_d4p_atomic_scan.json
         ├── frontier_d65_120_scan.json
         ├── frontier_old_new_atoms_d150_210.json
+        ├── frontier_omega4_universal_dist_scan.json
         ├── frontier_qp_doubly_infinite_scan.json
         └── frontier_snf_quotients.json
 ```

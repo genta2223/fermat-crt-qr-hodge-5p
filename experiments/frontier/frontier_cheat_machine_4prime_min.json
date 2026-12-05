@@ -1,0 +1,120 @@
+{
+  "scan": "cheat_machine_4prime_min_length",
+  "results": [
+    {
+      "d": 420,
+      "raw_L": 60,
+      "lighthouse_stage1": {
+        "device": "cuda",
+        "best_continuous_L1": 5.8893,
+        "best_hodge_mse": 1.1533728638823959e-08,
+        "best_w4_val": 0.999,
+        "active_coords_gt_0p1": 0,
+        "top_support_indices": [
+          139,
+          391,
+          29,
+          169,
+          41,
+          379,
+          251,
+          349,
+          281,
+          261,
+          419,
+          71,
+          412,
+          297,
+          211,
+          333,
+          159,
+          184,
+          123,
+          1,
+          209,
+          319,
+          335,
+          369
+        ]
+      },
+      "milp_stage2": {
+        "d": 420,
+        "found": true,
+        "proven_global_optimal": false,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "length_L": 16,
+        "dim_X": 14,
+        "distinct_exponents": 16,
+        "multiplicity_free": true,
+        "w4_parity": 1,
+        "hodge_verified_all_units": true,
+        "num_units_verified": 96,
+        "mset_orbit_size": 96,
+        "exponents": [
+          68,
+          91,
+          92,
+          117,
+          124,
+          151,
+          157,
+          167,
+          211,
+          216,
+          258,
+          291,
+          297,
+          331,
+          392,
+          397
+        ],
+        "elapsed_s": 60.02
+      }
+    },
+    {
+      "d": 1155,
+      "raw_L": 192,
+      "lighthouse_stage1": {
+        "device": "cuda",
+        "best_continuous_L1": 15.9151,
+        "best_hodge_mse": 2.3844705765441176e-07,
+        "best_w4_val": 0.999,
+        "active_coords_gt_0p1": 0,
+        "top_support_indices": [
+          274,
+          1121,
+          769,
+          659,
+          881,
+          34,
+          166,
+          461,
+          496,
+          386,
+          571,
+          694,
+          736,
+          584,
+          64,
+          1154,
+          1091,
+          546,
+          785,
+          1140,
+          15,
+          1148,
+          609,
+          419
+        ]
+      },
+      "milp_stage2": {
+        "d": 1155,
+        "found": false,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "elapsed_s": 90.19
+      }
+    }
+  ]
+}

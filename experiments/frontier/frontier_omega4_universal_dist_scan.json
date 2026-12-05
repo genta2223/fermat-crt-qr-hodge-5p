@@ -1,0 +1,152 @@
+{
+  "scan": "universal_distribution_f2_rank_omega4",
+  "results": [
+    {
+      "d": 30,
+      "prime_factors": [
+        2,
+        3,
+        5
+      ],
+      "omega": 3,
+      "d_mod_4": 2,
+      "rank_Q_G": 25,
+      "rank_F2_G": 23,
+      "dim_F2_Q": 2,
+      "elapsed_s": 0.0
+    },
+    {
+      "d": 60,
+      "prime_factors": [
+        2,
+        3,
+        5
+      ],
+      "omega": 3,
+      "d_mod_4": 0,
+      "rank_Q_G": 51,
+      "rank_F2_G": 48,
+      "dim_F2_Q": 3,
+      "elapsed_s": 0.01
+    },
+    {
+      "d": 105,
+      "prime_factors": [
+        3,
+        5,
+        7
+      ],
+      "omega": 3,
+      "d_mod_4": 1,
+      "rank_Q_G": 80,
+      "rank_F2_G": 77,
+      "dim_F2_Q": 3,
+      "elapsed_s": 0.06
+    },
+    {
+      "d": 210,
+      "prime_factors": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "omega": 4,
+      "d_mod_4": 2,
+      "rank_Q_G": 185,
+      "rank_F2_G": 181,
+      "dim_F2_Q": 4,
+      "elapsed_s": 0.19
+    },
+    {
+      "d": 330,
+      "prime_factors": [
+        2,
+        3,
+        5,
+        11
+      ],
+      "omega": 4,
+      "d_mod_4": 2,
+      "rank_Q_G": 289,
+      "rank_F2_G": 285,
+      "dim_F2_Q": 4,
+      "elapsed_s": 0.35
+    },
+    {
+      "d": 390,
+      "prime_factors": [
+        2,
+        3,
+        5,
+        13
+      ],
+      "omega": 4,
+      "d_mod_4": 2,
+      "rank_Q_G": 341,
+      "rank_F2_G": 337,
+      "dim_F2_Q": 4,
+      "elapsed_s": 0.67
+    },
+    {
+      "d": 420,
+      "prime_factors": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "omega": 4,
+      "d_mod_4": 0,
+      "rank_Q_G": 371,
+      "rank_F2_G": 364,
+      "dim_F2_Q": 7,
+      "elapsed_s": 0.68
+    },
+    {
+      "d": 630,
+      "prime_factors": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "omega": 4,
+      "d_mod_4": 2,
+      "rank_Q_G": 557,
+      "rank_F2_G": 553,
+      "dim_F2_Q": 4,
+      "elapsed_s": 2.08
+    },
+    {
+      "d": 840,
+      "prime_factors": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "omega": 4,
+      "d_mod_4": 0,
+      "rank_Q_G": 743,
+      "rank_F2_G": 736,
+      "dim_F2_Q": 7,
+      "elapsed_s": 3.58
+    },
+    {
+      "d": 1155,
+      "prime_factors": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "omega": 4,
+      "d_mod_4": 3,
+      "rank_Q_G": 914,
+      "rank_F2_G": 907,
+      "dim_F2_Q": 7,
+      "elapsed_s": 4.99
+    }
+  ]
+}
