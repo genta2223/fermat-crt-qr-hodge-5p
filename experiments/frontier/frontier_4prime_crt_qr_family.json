@@ -22,7 +22,10 @@
       "div_by_32": true,
       "dq_qp3": 1,
       "h_qp3": 4,
-      "elapsed_s": 0.47
+      "elapsed_s": 0.47,
+      "dq_full_conductor_component": 4,
+      "dq_lower_conductor_component": 1,
+      "total_hodge_level": 5
     },
     {
       "q": 5,
@@ -45,7 +48,10 @@
       "div_by_32": true,
       "dq_qp3": 1,
       "h_qp3": 4,
-      "elapsed_s": 1.21
+      "elapsed_s": 1.21,
+      "dq_full_conductor_component": 48,
+      "dq_lower_conductor_component": 1,
+      "total_hodge_level": 49
     }
   ]
 }
