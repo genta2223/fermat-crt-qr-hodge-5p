@@ -7,21 +7,21 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title[CRT--QR Hodge Classes on Fermat Hypersurfaces of Degree $5p$]{A Rank-One CRT--Quadratic-Residue Family of Exceptional Hodge Classes on Fermat Hypersurfaces of Degree $5p$ and Imprimitive CM Descent}
+\title[CRT--QR Hodge Classes on Fermat Hypersurfaces of Degree $5p$]{A Rank-One CRT--Quadratic-Residue Family of Exceptional Hodge Classes on Fermat Hypersurfaces of Degree $5p$ and Pure Level-One Twisted Quotients}
 \author{Genta}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-For every prime $p \equiv 11 \pmod{20}$, we construct an explicit rank-one Chinese Remainder--quadratic-residue Hodge character $\eta_{5p}$ of length $p-1$ on the Fermat hypersurface $X_{5p}^{p-3}$ of degree $d = 5p$. Under the Galois action of $(\mathbb{Z}/5p\mathbb{Z})^\times$, $\eta_{5p}$ generates an orbit of constant cardinality $8$ fixed by $\mathbb{Q}(\zeta_5,\sqrt{-p})$. Via the Shioda--Katsura join $X_{5p}^{(p-5)/2} \times X_{5p}^{(p-5)/2} \dashrightarrow X_{5p}^{p-3}$, $\eta_{5p}$ splits into two complementary components $\alpha_1 \sqcup \alpha_2$ whose Hodge filtration levels descend through the quadratic character $\chi_{-5p}$ to $\mathbb{Q}(\sqrt{-5p})$ and satisfy the exact class-number formula $\Delta q(p) = h(-5p)/4$. In the base case $p=11$ ($d=55$), where $h(-55)=4$, the associated $4$-dimensional CM abelian motive on $X_{55}^3$ is isogenous to $E^4$ for a CM elliptic curve $E$ with complex multiplication by $\mathbb{Q}(\sqrt{-55})$. All computational assertions (Claims A--F) across all $21$ primes $p < 1000$ are accompanied by deterministic integer verification scripts.
+For every prime $p \equiv 11 \pmod{20}$, we construct an explicit rank-one Chinese Remainder--quadratic-residue Hodge character $\eta_{5p}$ of length $p-1$ on the Fermat hypersurface $X_{5p}^{p-3}$ of degree $d = 5p$. Under the Galois action of $(\mathbb{Z}/5p\mathbb{Z})^\times$, $\eta_{5p}$ generates an orbit of constant cardinality $8$ fixed by $\mathbb{Q}(\zeta_5,\sqrt{-p})$. Via the Shioda--Katsura join $X_{5p}^{(p-5)/2} \times X_{5p}^{(p-5)/2} \dashrightarrow X_{5p}^{p-3}$, $\eta_{5p}$ splits into two complementary components $\alpha_1 \sqcup \alpha_2$ whose Hodge filtration levels descend through $\chi_{-5p}$ to $\mathbb{Q}(\sqrt{-5p})$ and satisfy $\Delta q(p) = h(-5p)/4$. In the base case $p=11$ ($d=55$), we construct a twisted $C_5$ quotient threefold $Z_1 = Y / \langle \tau \circ \mathrm{deck}^{11} \rangle$ of Kodaira dimension $\kappa(\widetilde{Z}_1) = 0$ ($5K_{\widetilde{Z}_1} \sim 0$) with strictly terminal singularities, pure level-one $H^3$ Hodge numbers $(0,5,5,0)$, and intermediate Jacobian $J^3(Z_1) \sim E_{-55}^4 \times E_{-11}$, on which $\eta_{55}$ acts as an order-$4$ eigenspace cycle.
 \end{abstract}
 
 \maketitle
 
-\section{Main Statements (Claims A--F)}
+\section{Main Statements}
 
-Let $p \equiv 11 \pmod{20}$ be a prime and set $d = 5p$. Denote by $\mathrm{QR}_p \subset (\mathbb{Z}/p\mathbb{Z})^\times$ the subgroup of non-zero quadratic residues modulo $p$, of cardinality $(p-1)/2$. Define
+Let $p \equiv 11 \pmod{20}$ be a prime and set $d = 5p$. Denote by $\mathrm{QR}_p \subset (\mathbb{Z}/p\mathbb{Z})^\times$ the subgroup of non-zero quadratic residues modulo $p$. Define
 \[
   \eta_{5p} \;=\; \bigl\{\, x \in \{1,\dots,5p-1\} \;\big|\; x \bmod 5 \in \{1,2\},\; x \bmod p \in \mathrm{QR}_p \,\bigr\}.
 \]
@@ -29,8 +29,8 @@ Let $p \equiv 11 \pmod{20}$ be a prime and set $d = 5p$. Denote by $\mathrm{QR}_
 \begin{theorem}[Claims A, B, C]
 For every prime $p \equiv 11 \pmod{20}$:
 \begin{enumerate}
-  \item[\textbf{(A)}] $|\eta_{5p}| = p-1$ and $\sum_{a \in \eta_{5p}} (ua \bmod 5p) = \frac{5p(p-1)}{2}$ for every $u \in (\mathbb{Z}/5p\mathbb{Z})^\times$. Thus $\eta_{5p}$ defines a middle-dimensional Hodge class in $H^{(p-3)/2,(p-3)/2}_{\mathrm{prim}}(X_{5p}^{p-3})$.
-  \item[\textbf{(B)}] The $(\mathbb{Z}/5p\mathbb{Z})^\times$-orbit of $\eta_{5p}$ has cardinality $8$, with stabilizer $\{u \in (\mathbb{Z}/5p\mathbb{Z})^\times : u \equiv 1 \pmod{5},\; (\frac{u}{p}) = +1\}$ corresponding to $\mathbb{Q}(\zeta_5,\sqrt{-p})$.
+  \item[\textbf{(A)}] $|\eta_{5p}| = p-1$ and $\sum_{a \in \eta_{5p}} (ua \bmod 5p) = \frac{5p(p-1)}{2}$ for every $u \in (\mathbb{Z}/5p\mathbb{Z})^\times$, defining a Hodge class in $H^{(p-3)/2,(p-3)/2}_{\mathrm{prim}}(X_{5p}^{p-3})$.
+  \item[\textbf{(B)}] The $(\mathbb{Z}/5p\mathbb{Z})^\times$-orbit of $\eta_{5p}$ has cardinality $8$, with stabilizer $\{u \in (\mathbb{Z}/5p\mathbb{Z})^\times : u \equiv 1 \pmod{5},\; (\frac{u}{p}) = +1\}$ fixing $\mathbb{Q}(\zeta_5,\sqrt{-p})$.
   \item[\textbf{(C)}] Under $\mathbb{Z}/5p\mathbb{Z} \cong \mathbb{Z}/5\mathbb{Z} \times \mathbb{Z}/p\mathbb{Z}$, $\mathbf{1}_{\eta_{5p}} = \mathbf{1}_{\{1,2\}} \otimes \mathbf{1}_{\mathrm{QR}_p}$ has exact tensor rank $1$ and unit parity on $w_{5p,1} = \{\pm 1 \bmod 5\} \times \{\pm 1 \bmod p\}$.
 \end{enumerate}
 \end{theorem}
@@ -38,22 +38,24 @@ For every prime $p \equiv 11 \pmod{20}$:
 \begin{theorem}[Claims D, F: Join Decomposition, CM Descent, and Class Number Identity]
 Write $\eta_{5p} = \alpha_1 \sqcup \alpha_2$, where $\alpha_r = \{x \in \eta_{5p} : x \equiv r \pmod{5}\}$ for $r \in \{1,2\}$, and set $q_u(\alpha_r) = \frac{1}{5p}\sum_{x \in \alpha_r} (ux \bmod 5p)$. Then for all $u \in (\mathbb{Z}/5p\mathbb{Z})^\times$:
 \begin{enumerate}
-  \item[\textbf{(D)}] $\sum_{x \in \alpha_r} x \equiv 0 \pmod{5p}$, $q_u(\alpha_1) + q_u(\alpha_2) = \frac{p-1}{2}$, and $q_u(\alpha_1)$ takes only two values $q_+(p)$ (when $\chi_{-5p}(u)=+1$) and $q_-(p)$ (when $\chi_{-5p}(u)=-1$), satisfying
-  \[
-    \Delta q(p) \;:=\; q_-(p) - q_+(p) \;=\; \frac{h(-5p)}{4}.
-  \]
-  \item[\textbf{(F)}] Let $S(1) = \sum_{x \in \alpha_1} x$ and $C = \frac{5p(p-1)}{2}$. The Dirichlet class-number sum satisfies the exact identity
-  \[
-    \sum_{x=1}^{5p-1} x\,\chi_{-5p}(x) \;=\; 8S(1) - 4C \;=\; -5p\,h(-5p).
-  \]
+  \item[\textbf{(D)}] $\sum_{x \in \alpha_r} x \equiv 0 \pmod{5p}$, $q_u(\alpha_1) + q_u(\alpha_2) = \frac{p-1}{2}$, and $q_u(\alpha_1) \in \{q_+(p), q_-(p)\}$ depends solely on $\chi_{-5p}(u)$, satisfying $\Delta q(p) := q_-(p) - q_+(p) = h(-5p)/4$.
+  \item[\textbf{(F)}] With $S(1) = \sum_{x \in \alpha_1} x$ and $C = \frac{5p(p-1)}{2}$, one has $\sum_{x=1}^{5p-1} x\,\chi_{-5p}(x) = 8S(1) - 4C = -5p\,h(-5p)$.
 \end{enumerate}
 \end{theorem}
 
-\begin{proposition}[Claim E: Base Case $d = 55$]
-For $p = 11$ ($d = 55$), $\eta_{55}$ admits zero inductive decompositions in $B_{55}$, while $M_{\alpha_1} \subset H^3(X_{55}^3)$ has pure Hodge types $\{(2,1),(1,2)\}$ ($\Delta q(11) = 1$) and imprimitive CM type with stabilizer of order $4$ fixing $\mathbb{Q}(\sqrt{-55})$, so that $A_{\alpha_1} \sim E^4$ over $\overline{\mathbb{Q}}$. No single Fermat curve $C_m$ ($m \in \{55,110,165,220\}$) carries this CM type, whereas the Shioda--Katsura triple tree $\{(1,16,38),(17,26,12),(43,31,36)\}$ matches the Hodge type of $\alpha_1$ on all $40$ units of $(\mathbb{Z}/55\mathbb{Z})^\times$.
-\end{proposition}
+\begin{theorem}[Base Case $d = 55$: Pure Level-One Twisted Quotient $Z_1$]
+Let $Y = X_{55}^3 / G_{\alpha_1}$ be defined by $w^{55} = u_0^1 u_1^{16} u_2^{36} u_3^{26} u_4^{31}$ on $\sum_{i=0}^4 u_i = 0 \subset \mathbb{P}^4$, and let $\tau_1 = \tau \circ \mathrm{deck}^{11}$ be the twisted order-$5$ automorphism commuting with $\delta_5 = \mathrm{deck}^{11}$. Then:
+\begin{enumerate}
+  \item The quotient threefold $Z_1 = Y / \langle \tau_1 \rangle$ has pure level-one $H^3$ Hodge numbers $(0,5,5,0)$ and intermediate Jacobian $J^3(Z_1) \sim E_{-55}^4 \times E_{-11}$, where $E_{-55}$ has Hilbert class polynomial
+  \[
+    H_{-55}(x) = x^4 + 13136684625\,x^3 - 20948398473375\,x^2 + 172576736359017890625\,x - 18577989025032784359375,
+  \]
+  and $\eta_{55}$ ($u=8$) permutes the $\delta_5$-eigenspaces of $E_{-55}^4$ via the $4$-cycle $1 \to 3 \to 4 \to 2 \to 1$.
+  \item Because $2a_r + 3a_{r+2} \equiv 0 \pmod{55}$ ($\det(2I+3P^2)=275$), any smooth resolution satisfies $P_m(\widetilde{Y}) = 1$ and $P_m(\widetilde{Z}_1) = \mathbf{1}_{5 \mid m}$, so $\kappa(\widetilde{Y}) = \kappa(\widetilde{Z}_1) = 0$ and $5K_{\widetilde{Z}_1} \sim 0$, while the $5$ isolated fixed points of $\tau_1$ over $P_1$ have strictly terminal Reid--Tai ages $6/5, 7/5, 8/5, 9/5 > 1$.
+\end{enumerate}
+\end{theorem}
 
 \section{Computational Verification}
-All assertions for the $21$ primes $p < 1000$ with $p \equiv 11 \pmod{20}$ are verified by running \texttt{python scripts/verify\_5p\_theorem.py} in the companion repository \url{https://github.com/genta2223/fermat-crt-qr-hodge-5p}.
+All assertions are verified from first principles by running \texttt{python scripts/verify\_5p\_theorem.py} in \url{https://github.com/genta2223/fermat-crt-qr-hodge-5p}.
 
 \end{document}

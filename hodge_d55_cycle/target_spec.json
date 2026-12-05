@@ -1,6 +1,33 @@
 {
   "variety": "X_55^3",
   "parent_variety": "X_55^8",
+  "cyclic_quotient_Y": {
+    "definition": "Y = X_55^3 / G_{alpha_1}",
+    "equation": "w^55 = u_0^1 * u_1^16 * u_2^36 * u_3^26 * u_4^31 on sum_{i=0}^4 u_i = 0 in P^4",
+    "ordered_weights": [1, 16, 36, 26, 31],
+    "dim_H3_prim": 54,
+    "hodge_diamond_row3": [1, 26, 26, 1],
+    "kodaira_dim_crepant_resolution": 0,
+    "plurigenera_P_m": "1 for all m >= 1"
+  },
+  "twisted_c5_quotient_Z1": {
+    "definition": "Z_1 = Y / <tau_1>, where tau_1 = tau o deck^{11} (order 5)",
+    "commutation_relation": "tau * deck^{11} * tau^{-1} = deck^{341} = deck^{11} (since 31 * 11 ≡ 11 mod 55)",
+    "hodge_diamond_row3": [0, 5, 5, 0],
+    "dim_H3_prim": 10,
+    "pure_hodge_level_1": true,
+    "intermediate_jacobian": "J^3(Z_1) ~ E_{-55}^4 x E_{-11}",
+    "base_cover": "Z_1 -> W_11 = Y_11 / C_5 (degree-5 cyclic cover; J^3(W_11) ~ E_{-11})",
+    "eta_55_eigenspace_cycle": [1, 3, 4, 2],
+    "kodaira_dim_resolution": 0,
+    "canonical_torsion_order": 5,
+    "canonical_linear_equivalence": "5 * K_{Z_1_tilde} ~ 0",
+    "plurigenera_formula": "P_m(Z_1_tilde) = 1 if 5 | m else 0",
+    "isolated_fixed_points_over_P1": [0, 11, 22, 33, 44],
+    "reid_tai_ages_numerators_over_5": [6, 7, 8, 9],
+    "reid_tai_ages": [1.2, 1.4, 1.6, 1.8],
+    "strictly_terminal_quotient": true
+  },
   "degree": 55,
   "eta_55": [1, 12, 16, 26, 27, 31, 36, 37, 42, 47],
   "alpha_1": [1, 16, 26, 31, 36],
@@ -11,7 +38,20 @@
     "class_number": 4,
     "class_group": "Z/4Z",
     "stabilizer_order": 4,
-    "isogeny_type": "A ~ E^4"
+    "isogeny_type": "A ~ E_{-55}^4",
+    "hilbert_class_polynomial_H_neg55": {
+      "variable": "x",
+      "expression": "x^4 + 13136684625*x^3 - 20948398473375*x^2 + 172576736359017890625*x - 18577989025032784359375",
+      "exact_coefficients_desc": [
+        "1",
+        "13136684625",
+        "-20948398473375",
+        "172576736359017890625",
+        "-18577989025032784359375"
+      ],
+      "precision_digits": 60,
+      "rounding_error": 2.6248775665784585e-37
+    }
   },
   "shioda_katsura_c55_3_tree": [
     [1, 16, 38],

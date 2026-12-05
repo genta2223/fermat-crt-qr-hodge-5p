@@ -1,0 +1,183 @@
+{
+  "cyclic_junior_proof": "2*a_r + 3*a_{r+2} \u2261 0 (mod 55) => 2*v_r + 3*v_{r+2} >= 55m => sum=275m => unique v=(11m)^5 (det=275)",
+  "kodaira_dim_Y_tilde": 0,
+  "kodaira_dim_Z1_tilde": 0,
+  "canonical_order_Z1_tilde": 5,
+  "plurigenera_m1_to_10": [
+    {
+      "m": 1,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 0,
+      "unique_v": [
+        11,
+        11,
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "m": 2,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 0,
+      "unique_v": [
+        22,
+        22,
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "m": 3,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 0,
+      "unique_v": [
+        33,
+        33,
+        33,
+        33,
+        33
+      ]
+    },
+    {
+      "m": 4,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 0,
+      "unique_v": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "m": 5,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 1,
+      "unique_v": [
+        55,
+        55,
+        55,
+        55,
+        55
+      ]
+    },
+    {
+      "m": 6,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 0,
+      "unique_v": [
+        66,
+        66,
+        66,
+        66,
+        66
+      ]
+    },
+    {
+      "m": 7,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 0,
+      "unique_v": [
+        77,
+        77,
+        77,
+        77,
+        77
+      ]
+    },
+    {
+      "m": 8,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 0,
+      "unique_v": [
+        88,
+        88,
+        88,
+        88,
+        88
+      ]
+    },
+    {
+      "m": 9,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 0,
+      "unique_v": [
+        99,
+        99,
+        99,
+        99,
+        99
+      ]
+    },
+    {
+      "m": 10,
+      "P_m_Y_tilde": 1,
+      "P_m_Z1_tilde": 1,
+      "unique_v": [
+        110,
+        110,
+        110,
+        110,
+        110
+      ]
+    }
+  ],
+  "tau1_fixed_points_on_Y": {
+    "P_1": [
+      0,
+      11,
+      22,
+      33,
+      44
+    ],
+    "P_2": [],
+    "P_3": [],
+    "P_4": []
+  },
+  "tau1_reid_tai_ages": [
+    {
+      "power_k": 1,
+      "weights_mod5": [
+        1,
+        2,
+        3
+      ],
+      "age": 1.2,
+      "terminal": true
+    },
+    {
+      "power_k": 2,
+      "weights_mod5": [
+        2,
+        4,
+        1
+      ],
+      "age": 1.4,
+      "terminal": true
+    },
+    {
+      "power_k": 3,
+      "weights_mod5": [
+        3,
+        1,
+        4
+      ],
+      "age": 1.6,
+      "terminal": true
+    },
+    {
+      "power_k": 4,
+      "weights_mod5": [
+        4,
+        3,
+        2
+      ],
+      "age": 1.8,
+      "terminal": true
+    }
+  ],
+  "plot_path": "/content/drive/MyDrive/hodge/lighthouse_20261204/geom5_d55_kodaira_reid_tai.png"
+}
