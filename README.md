@@ -56,11 +56,33 @@ fermat-crt-qr-hodge-5p/
 ├── paper/
 │   ├── main.tex
 │   └── claims_A_to_F_certificate.txt
-└── hodge_d55_cycle/
-    ├── README.md
-    ├── target_spec.json
-    └── cm_curve_models.py
+├── hodge_d55_cycle/
+│   ├── README.md
+│   ├── target_spec.json
+│   └── cm_curve_models.py
+└── experiments/
+    └── diagnostics/
+        ├── CHECKSUMS.sha256
+        ├── pilotA_5p_asymptotics_1e6.json
+        ├── pilotA_5p_asymptotics_1e6.png
+        ├── pilotB_qp_family_scan.json
+        ├── run_pilotA_5p_asymptotics.py
+        └── run_pilotB_qp_family_scan.py
 ```
+
+---
+
+## Exploratory / Empirical Diagnostics (`experiments/diagnostics/`)
+
+The directory `experiments/diagnostics/` archives standalone empirical and structural exploration modules that are **strictly separate from the audited finite-range verification suite** (`scripts/verify_5p_theorem.py`):
+
+- **Pilot A — Large-Scale Class-Number & $L(1, \chi_{-5p})$ Asymptotics ($p < 10^6$, $9,859$ primes)**:
+  - Evaluates $\Delta q(p) = h(-5p)/4$ and $L(1, \chi_{-5p})$ across all $9,859$ primes $p < 10^6$ with $p \equiv 11 \pmod{20}$ (`pilotA_5p_asymptotics_1e6.json` / `.png`, reproduced by `run_pilotA_5p_asymptotics.py`).
+  - Empirical distribution of $L(1, \chi_{-5p})$ matches the **Granville–Soundararajan random Euler product** ($q \neq 5$) universality law (`KS = 0.00454`, $p\text{-value} = 0.9872$), with $0$ violations of conditional GRH extremal bounds (`min_ratio_to_lower = 1.101`, `max_ratio_to_upper = 0.655`).
+  - Observes strict odd parity of $\Delta q(p)$ (equivalently $h(-5p) \equiv 4 \pmod 8$, consistent with genus theory for fundamental discriminant $-5p$ with two prime factors), with Hodge level $1$ ($\Delta q(p) = 1$) occurring solely at $p \in \{11, 31, 71, 191, 311\}$ below $10^6$.
+- **Pilot B — General Odd Semiprime $d = qp$ CRT–QR Family Scan**:
+  - Scans odd prime factors $q$ and residue subsets $A \subset (\mathbb{Z}/q\mathbb{Z})^\times$ (`pilotB_qp_family_scan.json`, reproduced by `run_pilotB_qp_family_scan.py`).
+  - Observes that no analogous rank-one CRT–QR exceptional family arises for $q \equiv 3 \pmod 4$, whereas for $q \equiv 1 \pmod 4$ (e.g. $q = 5$ and $q = 13$) families with multiset Galois orbit length $8$ and odd CRT parity obstruction ($w = 1 \implies \eta_{qp} \notin G_{\mathrm{std}}(qp)$) exist.
 
 ---
 

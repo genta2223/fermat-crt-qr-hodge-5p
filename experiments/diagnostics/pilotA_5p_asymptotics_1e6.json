@@ -1,0 +1,71 @@
+{
+  "pilot": "A_5p_class_number_radar",
+  "limit": 1000000,
+  "num_primes": 9859,
+  "level1_primes": [
+    11,
+    31,
+    71,
+    191,
+    311
+  ],
+  "small_level_counts": {
+    "1": 5,
+    "2": 0,
+    "3": 10,
+    "4": 0,
+    "5": 15,
+    "6": 0,
+    "7": 17,
+    "8": 0,
+    "9": 30,
+    "10": 0
+  },
+  "max_dq": {
+    "p": 997651,
+    "dq": 885,
+    "h": 3540
+  },
+  "empirical_L1_stats": {
+    "mean": 1.5769929662979565,
+    "std": 1.0686077717353746,
+    "skew": 1.0287684873053071,
+    "kurtosis": 0.19808951950401532,
+    "min": 0.24970301606292736,
+    "min_p": 851471,
+    "max": 5.2620367678609465,
+    "max_p": 657091
+  },
+  "gs_mc_stats": {
+    "n_samples": 1000000,
+    "q_max": 2000,
+    "mean": 1.5794092416763306,
+    "std": 1.0725295543670654,
+    "skew": 1.0502533912658691,
+    "kurtosis": 0.3270707130432129
+  },
+  "universality_ranking": [
+    {
+      "name": "Granville\u2013Soundararajan Random Euler Product (q!=5)",
+      "ks_stat": 0.0045448875139466605,
+      "p_value": 0.987176798525903
+    },
+    {
+      "name": "Log-Normal",
+      "ks_stat": 0.04733503567270722,
+      "p_value": 1.232933771578247e-19
+    },
+    {
+      "name": "Normal (CLT Gaussian)",
+      "ks_stat": 0.1332859039841957,
+      "p_value": 3.3812745115318003e-153
+    }
+  ],
+  "best_universality_class": "Granville\u2013Soundararajan Random Euler Product (q!=5)",
+  "grh_stress_test": {
+    "min_ratio_to_lower": 1.1011655155552595,
+    "max_ratio_to_upper": 0.6545053890381448,
+    "lower_violations": 0,
+    "upper_violations": 0
+  }
+}
