@@ -14,8 +14,8 @@ $$\eta_{5p} = \bigl\{\, x \in \{1, \dots, 5p - 1\} \;\big|\; x \bmod 5 \in \{1, 
 Across all $21$ primes $p < 1000$ in this residue class ($p = 11, 31, 71, \dots, 991$), `scripts/verify_5p_theorem.py` independently verifies from first principles:
 
 - **Claim A (Parry–Shioda Hodge Condition & Stickelberger Valuation)**: $|\eta_{5p}| = p - 1$ and $\sum_{a \in \eta_{5p}} (ua \bmod 5p) = 5p(p-1)/2$ for every $u \in (\mathbb{Z}/5p\mathbb{Z})^\times$, defining a middle-dimensional Hodge class on $X_{5p}^{p-3}$.
-- **Claim B (Galois Orbit & CM Subfield)**: The $(\mathbb{Z}/5p\mathbb{Z})^\times$-orbit of $\eta_{5p}$ has constant cardinality $8$, with stabilizer $\{u : u \equiv 1 \pmod 5, (\frac{u}{p}) = +1\}$ of order $(p-1)/2$ fixing $\mathbb{Q}(\zeta_5, \sqrt{-p})$.
-- **Claim C (CRT Rank-1 Factorization & Parity)**: Under $\mathbb{Z}/5p\mathbb{Z} \cong \mathbb{Z}/5\mathbb{Z} \times \mathbb{Z}/p\mathbb{Z}$, $\mathbf{1}_{\eta_{5p}} = \mathbf{1}_{\{1,2\}} \otimes \mathbf{1}_{\mathrm{QR}_p}$ has exact rank $1$ and evaluates to $1$ on the CRT parity functional $w_{5p,1}$.
+- **Claim B (Galois Orbits — Multiset vs Ordered Tuple)**: As an **exponent multiset** (identifying coordinate permutations), the $(\mathbb{Z}/5p\mathbb{Z})^\times$-orbit of $\eta_{5p}$ has constant cardinality $8$ with stabilizer $\{u : u \equiv 1 \pmod 5, (\frac{u}{p}) = +1\}$ of order $(p-1)/2$ (fixed subfield $\mathbb{Q}(\zeta_5, \sqrt{-p}) \subset \mathbb{Q}(\zeta_{5p})$); as an **ordered Fermat character tuple**, its $(\mathbb{Z}/5p\mathbb{Z})^\times$-orbit has cardinality $4(p-1)$ ($40$ at $p=11$) with trivial stabilizer $\{1\}$.
+- **Claim C (CRT Rank-1 Factorization, Parity Vanishing on $G_{\mathrm{std}}$, & Non-Membership)**: Under $\mathbb{Z}/5p\mathbb{Z} \cong \mathbb{Z}/5\mathbb{Z} \times \mathbb{Z}/p\mathbb{Z}$, $\mathbf{1}_{\eta_{5p}} = \mathbf{1}_{\{1,2\}} \otimes \mathbf{1}_{\mathrm{QR}_p}$ has exact rank $1$, evaluates to $w_{5p,1}(\eta_{5p}) = 1$, and satisfies $w_{5p,1}(g) \equiv 0 \pmod 2$ across all standard generators $g \in D_{5p} \cup S_5 \cup S_p$ of $G_{\mathrm{std}}(5p)$, proving $\eta_{5p} \notin G_{\mathrm{std}}(5p)$ for each tested prime.
 - **Claim D (Shioda–Katsura Join Split, Quadratic Descent, & Class Number Formula)**: Splitting $\eta_{5p} = \alpha_1 \sqcup \alpha_2$ by $x \bmod 5 \in \{1, 2\}$ realizes $\eta_{5p}$ via the join $X_{5p}^{(p-5)/2} \times X_{5p}^{(p-5)/2} \dashrightarrow X_{5p}^{p-3}$ with exact Hodge complementarity $q_u(\alpha_1) + q_u(\alpha_2) = (p-1)/2$. Moreover, $q_u(\alpha_1)$ depends only on $\chi_{-5p}(u)$ and satisfies
   $$\Delta q(p) := q_-(p) - q_+(p) = \frac{h(-5p)}{4}.$$
   In particular, Hodge level $1$ ($\Delta q(p) = 1 \Longleftrightarrow h(-5p) = 4$, giving $A_{\alpha_1} \sim E^4$) occurs for $p \in \{11, 31, 71, 191, 311\}$ below $1000$.
@@ -64,12 +64,12 @@ fermat-crt-qr-hodge-5p/
 
 ---
 
-## Quick Start (Zero External Dependencies)
+## Quick Start (Zero External Dependencies & `python -O` Safe)
 
-`scripts/verify_5p_theorem.py` uses only the Python 3 standard library (`math`, `cmath`, `decimal`, `fractions`, `itertools`, `hashlib`, `json`) so that reviewers can audit every claim without third-party packages:
+`scripts/verify_5p_theorem.py` uses only the Python 3 standard library (`math`, `cmath`, `decimal`, `fractions`, `itertools`, `hashlib`, `json`), employs explicit `VerificationError` guards (zero `assert` statements, invariant under `python -O`), and separates finite-range `[EXACT INTEGER CHECK]` items ($p < 1000$, $21$ primes) from `[NUMERICAL CHECK (float64 / 80-dps)]` consistency checks:
 
 ```bash
-python scripts/verify_5p_theorem.py
+python -O scripts/verify_5p_theorem.py
 ```
 
 Expected final output: `FINAL VERDICT: ALL PASSED`, simultaneously regenerating `paper/claims_A_to_F_certificate.txt`.

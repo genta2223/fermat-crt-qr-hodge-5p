@@ -1,9 +1,11 @@
-================================================================================
-INDEPENDENT EXACT VERIFICATION SUITE: 5p CRT-QR HODGE CLASS FAMILY (p < 1000)
-================================================================================
-Python Runtime : 3.15.0
-Data Directory : data
-Artifact Checksums:
+========================================================================================
+FINITE-RANGE INDEPENDENT VERIFICATION REPORT: 5p CRT-QR FERMAT DATA (21 PRIMES p < 1000)
+========================================================================================
+Python Runtime     : 3.15.0 (assert-free `require()` guards; python -O invariant)
+Data Directory     : data
+Verification Scope : Finite range p < 1000 with p ≡ 11 (mod 20) (21 primes) and d = 55
+                     discrete character/lattice/weight checks (m = 1..10).
+Artifact Checksums :
   [SHA-256 OK] figures/geom1_d55_d33_shioda_katsura.png (2519a1be5ec8a14e...)
   [SHA-256 OK] figures/geom2_d55_cm_descent_and_class_number.png (ea02f09bba2dc39c...)
   [SHA-256 OK] figures/geom3_d55_Y_endomorphisms_and_H55.png (4a9aa18e7ec54b1f...)
@@ -17,67 +19,77 @@ Artifact Checksums:
   [SHA-256 OK] geom5_d55_kodaira_reid_tai.json (369ed6e1a7abf86d...)
   [SHA-256 OK] step5_5p_infinite_family_p1000.json (5060b2c33eee9201...)
 
---------------------------------------------------------------------------------
-1. INFINITE FAMILY CLAIMS A-D & MASTER IDENTITY F (ALL 21 PRIMES p < 1000)
---------------------------------------------------------------------------------
-  p   |   d  | len | orb | stab | q+  q-  dq | h(-5p) |     S(1)    |      C      | sum x*chi == 8S(1)-4C == -5p*h
-------+------+-----+-----+------+------------+--------+-------------+-------------+--------------------------------
-   11 |   55 |  10 |  8  |    5 |   2   3  1 |    4   |         110 |         275 |      -220 ==      -220 ==      -220 [OK]
-   31 |  155 |  30 |  8  |   15 |   7   8  1 |    4   |        1085 |        2325 |      -620 ==      -620 ==      -620 [OK]
-   71 |  355 |  70 |  8  |   35 |  17  18  1 |    4   |        6035 |       12425 |     -1420 ==     -1420 ==     -1420 [OK]
-  131 |  655 | 130 |  8  |   65 |  31  34  3 |   12   |       20305 |       42575 |     -7860 ==     -7860 ==     -7860 [OK]
-  151 |  755 | 150 |  8  |   75 |  36  39  3 |   12   |       27180 |       56625 |     -9060 ==     -9060 ==     -9060 [OK]
-  191 |  955 | 190 |  8  |   95 |  47  48  1 |    4   |       44885 |       90725 |     -3820 ==     -3820 ==     -3820 [OK]
-  211 | 1055 | 210 |  8  |  105 |  48  57  9 |   36   |       50640 |      110775 |    -37980 ==    -37980 ==    -37980 [OK]
-  251 | 1255 | 250 |  8  |  125 |  61  64  3 |   12   |       76555 |      156875 |    -15060 ==    -15060 ==    -15060 [OK]
-  271 | 1355 | 270 |  8  |  135 |  66  69  3 |   12   |       89430 |      182925 |    -16260 ==    -16260 ==    -16260 [OK]
-  311 | 1555 | 310 |  8  |  155 |  77  78  1 |    4   |      119735 |      241025 |     -6220 ==     -6220 ==     -6220 [OK]
-  331 | 1655 | 330 |  8  |  165 |  77  88 11 |   44   |      127435 |      273075 |    -72820 ==    -72820 ==    -72820 [OK]
-  431 | 2155 | 430 |  8  |  215 | 106 109  3 |   12   |      228430 |      463325 |    -25860 ==    -25860 ==    -25860 [OK]
-  491 | 2455 | 490 |  8  |  245 | 119 126  7 |   28   |      292145 |      601475 |    -68740 ==    -68740 ==    -68740 [OK]
-  571 | 2855 | 570 |  8  |  285 | 135 150 15 |   60   |      385425 |      813675 |   -171300 ==   -171300 ==   -171300 [OK]
-  631 | 3155 | 630 |  8  |  315 | 155 160  5 |   20   |      489025 |      993825 |    -63100 ==    -63100 ==    -63100 [OK]
-  691 | 3455 | 690 |  8  |  345 | 166 179 13 |   52   |      573530 |     1191975 |   -179660 ==   -179660 ==   -179660 [OK]
-  751 | 3755 | 750 |  8  |  375 | 185 190  5 |   20   |      694675 |     1408125 |    -75100 ==    -75100 ==    -75100 [OK]
-  811 | 4055 | 810 |  8  |  405 | 194 211 17 |   68   |      786670 |     1642275 |   -275740 ==   -275740 ==   -275740 [OK]
-  911 | 4555 | 910 |  8  |  455 | 226 229  3 |   12   |     1029430 |     2072525 |    -54660 ==    -54660 ==    -54660 [OK]
-  971 | 4855 | 970 |  8  |  485 | 240 245  5 |   20   |     1165200 |     2354675 |    -97100 ==    -97100 ==    -97100 [OK]
-  991 | 4955 | 990 |  8  |  495 | 244 251  7 |   28   |     1209020 |     2452725 |   -138740 ==   -138740 ==   -138740 [OK]
-------+------+-----+-----+------+------------+--------+-------------+-------------+--------------------------------
+========================================================================================
+PART I — [EXACT INTEGER CHECK] PURE INTEGER & RATIONAL ARITHMETIC VERIFICATION
+========================================================================================
+1A. [EXACT INTEGER CHECK] CLAIMS A-D & F ACROSS ALL 21 PRIMES p < 1000 (p ≡ 11 mod 20)
+    Note on Claim B Orbit Conventions:
+      * mset_orb = 8      : (Z/5pZ)*-orbit of exponent MULTISET (coordinate permutations identified),
+                            with multiset stabilizer {u ≡ 1 mod 5, (u/p)=+1} of order (p-1)/2
+                            (corresponding to subfield Q(zeta_5, sqrt(-p)) of Q(zeta_{5p})).
+      * ord_orb  = 4(p-1) : (Z/5pZ)*-orbit of ORDERED Fermat character tuple (trivial stabilizer {1}).
+----------------------------------------------------------------------------------------
+  p   |   d  | len | mset_orb | ord_orb | mset_stab | G_std_even | q+  q-  dq | h(-5p) | sum x*chi == 8S(1)-4C == -5p*h
+------+------+-----+----------+---------+-----------+------------+------------+--------+--------------------------------
+   11 |   55 |  10 |    8     |    40   |      5    |    121/121 |   2   3  1 |    4   |     -220 ==     -220 ==     -220 [OK]
+   31 |  155 |  30 |    8     |   120   |     15    |    351/351 |   7   8  1 |    4   |     -620 ==     -620 ==     -620 [OK]
+   71 |  355 |  70 |    8     |   280   |     35    |    811/811 |  17  18  1 |    4   |    -1420 ==    -1420 ==    -1420 [OK]
+  131 |  655 | 130 |    8     |   520   |     65    |  1501/1501 |  31  34  3 |   12   |    -7860 ==    -7860 ==    -7860 [OK]
+  151 |  755 | 150 |    8     |   600   |     75    |  1731/1731 |  36  39  3 |   12   |    -9060 ==    -9060 ==    -9060 [OK]
+  191 |  955 | 190 |    8     |   760   |     95    |  2191/2191 |  47  48  1 |    4   |    -3820 ==    -3820 ==    -3820 [OK]
+  211 | 1055 | 210 |    8     |   840   |    105    |  2421/2421 |  48  57  9 |   36   |   -37980 ==   -37980 ==   -37980 [OK]
+  251 | 1255 | 250 |    8     |  1000   |    125    |  2881/2881 |  61  64  3 |   12   |   -15060 ==   -15060 ==   -15060 [OK]
+  271 | 1355 | 270 |    8     |  1080   |    135    |  3111/3111 |  66  69  3 |   12   |   -16260 ==   -16260 ==   -16260 [OK]
+  311 | 1555 | 310 |    8     |  1240   |    155    |  3571/3571 |  77  78  1 |    4   |    -6220 ==    -6220 ==    -6220 [OK]
+  331 | 1655 | 330 |    8     |  1320   |    165    |  3801/3801 |  77  88 11 |   44   |   -72820 ==   -72820 ==   -72820 [OK]
+  431 | 2155 | 430 |    8     |  1720   |    215    |  4951/4951 | 106 109  3 |   12   |   -25860 ==   -25860 ==   -25860 [OK]
+  491 | 2455 | 490 |    8     |  1960   |    245    |  5641/5641 | 119 126  7 |   28   |   -68740 ==   -68740 ==   -68740 [OK]
+  571 | 2855 | 570 |    8     |  2280   |    285    |  6561/6561 | 135 150 15 |   60   |  -171300 ==  -171300 ==  -171300 [OK]
+  631 | 3155 | 630 |    8     |  2520   |    315    |  7251/7251 | 155 160  5 |   20   |   -63100 ==   -63100 ==   -63100 [OK]
+  691 | 3455 | 690 |    8     |  2760   |    345    |  7941/7941 | 166 179 13 |   52   |  -179660 ==  -179660 ==  -179660 [OK]
+  751 | 3755 | 750 |    8     |  3000   |    375    |  8631/8631 | 185 190  5 |   20   |   -75100 ==   -75100 ==   -75100 [OK]
+  811 | 4055 | 810 |    8     |  3240   |    405    |  9321/9321 | 194 211 17 |   68   |  -275740 ==  -275740 ==  -275740 [OK]
+  911 | 4555 | 910 |    8     |  3640   |    455    | 10471/10471 | 226 229  3 |   12   |   -54660 ==   -54660 ==   -54660 [OK]
+  971 | 4855 | 970 |    8     |  3880   |    485    | 11161/11161 | 240 245  5 |   20   |   -97100 ==   -97100 ==   -97100 [OK]
+  991 | 4955 | 990 |    8     |  3960   |    495    | 11391/11391 | 244 251  7 |   28   |  -138740 ==  -138740 ==  -138740 [OK]
+------+------+-----+----------+---------+-----------+------------+------------+--------+--------------------------------
+  [EXACT INT] Standard generator parity check across 21 primes: 105811/105811 generators satisfy w_{5p,1}(g) ≡ 0 (mod 2) [OK]
 
---------------------------------------------------------------------------------
-2. GEOMETRIC & JACOBI SUM VERIFICATION FOR d = 55 (X_55^8 & X_55^3)
---------------------------------------------------------------------------------
-  Inductive Hodge splits in B_55         : 0 (indecomposable in inductive ring) [OK]
-  CRT Join alpha_1 + alpha_2 -> eta_55   : [1, 16, 26, 31, 36] + [12, 27, 37, 42, 47] (alpha_2 == 12*alpha_1 mod 55) [OK]
-  Single Fermat curve C_55 CM matches    : 0/504 [OK]
-  Shioda-Katsura C_55^3 tree pullback    : [(1, 16, 38), (17, 26, 12), (43, 31, 36)] (matches 40/40 units) [OK]
-  Jacobi sums J(eta_55)/ell^4 in mu_10   : 4/4 primes ([331, 661, 881, 991]) [OK]
-  Jacobi sums J(alpha_1)/ell vs Cl(-55)  : 5/5 primes (ell=331(ord=2), ell=661(ord=1), ell=881(ord=1), ell=991(ord=2), ell=1321(ord=1)) [OK]
+----------------------------------------------------------------------------------------
+1B. [EXACT INTEGER CHECK] d = 55 DISCRETE CHARACTER, ORBIT, & REID-TAI WEIGHT CHECKS
+----------------------------------------------------------------------------------------
+  [EXACT INT] Inductive splits in B_55              : 0 [OK]
+  [EXACT INT] CRT Join partition mod 55             : [1, 16, 26, 31, 36] + [12, 27, 37, 42, 47] (12*a1 == a2) [OK]
+  [EXACT INT] Single curve C_55 character scan      : 0/504 matches [OK]
+  [EXACT INT] C_55^3 triple character sum match     : [(1, 16, 38), (17, 26, 12), (43, 31, 36)] (40/40 units) [OK]
+  [EXACT INT] Y x Y 4 character combinations        : u in {1, 2, 4, 8} in B_55; w_{55,1}=1 for u in {2, 8} [OK]
+  [EXACT INT] C_55 x X_55^2 10 character splits     : 0/10 pure-(1,1) factors (max 32/40 units) [OK]
+  [EXACT INT] H_{-55}(x) mod ell F_ell root counts  : ell=331:0roots, ell=661:4roots, ell=881:4roots, ell=991:0roots, ell=1321:4roots [OK]
+  [EXACT INT] Z_0 vs Z_1 character-orbit Hodge row3 : Z_0=(1,6,6,1) vs Z_1=(0,5,5,0) (10 length-5 orbits) [OK]
+  [EXACT INT] u=8 (eta_55) eigenspace permutation   : 4-cycle 1 -> 3 -> 4 -> 2 -> 1 mod 5 [OK]
+  [EXACT INT] Junior weight system (m = 1..10)      : 2a_r+3a_{r+2}≡0 (mod 55), det=275; unique v=(11m)^5, P_m(Z1~)=1_{5|m} [OK]
+  [EXACT INT] Fixed-point congruences & rational age: P_1=[0,11,22,33,44], P_2..4=[]; ages=6/5, 7/5, 8/5, 9/5 > 1 [OK]
 
---------------------------------------------------------------------------------
-3. GEOMETRY STEPS 3-5: H_{-55}(x), TWISTED QUOTIENT Z_1, & REID-TAI KODAIRA AUDIT
---------------------------------------------------------------------------------
-  Y x Y 4 Hodge Endomorphisms       : u in {1, 2, 4, 8}, all in B_55; u=8 (eta_55) & u=2 have w_{55,1}=1 [OK]
-  C_55 x X_55^2 Inductive Splits    : 0/10 pure (1,1) surface splits (max (1,1) = 32/40 units) [OK]
-  Hilbert Class Poly H_{-55}(x)     : [1, 13136684625, -20948398473375, 172576736359017890625, -18577989025032784359375] (80-dps err=2.43e-54) [OK]
-  Twisted C_5 Quotient Z_1          : Y / <tau o deck^{11}>, Hodge=(0,5,5,0), J^3(Z_1) ~ E_{-55}^4 x E_{-11} [OK]
-  Target eta_55 Action on Z_1 x Z_1 : Order-4 eigenspace cycle 1 -> 3 -> 4 -> 2 -> 1 (u=8 mod 5) [OK]
-  Cyclic Junior Proof & Plurigenera : 2a_r+3a_{r+2}≡0 (mod 55), det=275; P_m(Y~)=1, P_m(Z1~)=1_{5|m} (m=1..10) [OK]
-  Kodaira Dim & Reid-Tai Terminal   : kappa(Y~)=kappa(Z1~)=0, 5K_{Z1~}~0; P_1 ages = 6/5, 7/5, 8/5, 9/5 > 1 [OK]
+========================================================================================
+PART II — [NUMERICAL CHECK (float64 / 80-dps)] APPROXIMATE CONSISTENCY CHECKS
+========================================================================================
+  [NUMERICAL float64] J(eta_55)/ell^4 vs mu_10 (tol=1e-11, max_err=2.90e-15):
+    ell=331:zeta_10^9(err=2.90e-15), ell=661:zeta_10^0(err=2.74e-15), ell=881:zeta_10^8(err=1.61e-15), ell=991:zeta_10^7(err=2.62e-15) [OK]
+  [NUMERICAL float64] J(alpha_1)/ell vs mu_10*O_{Q(sqrt(-55))} (tol=1e-6, max_err=3.05e-12):
+    ell=331(ord=2), ell=661(ord=1), ell=881(ord=1), ell=991(ord=2), ell=1321(ord=1) [OK]
+  [NUMERICAL 80-dps]  j(tau) q-expansion product vs integer H_{-55}(x) (tol=1e-45, max_err=2.43e-54):
+    coeffs = [1, 13136684625, -20948398473375, 172576736359017890625, -18577989025032784359375] [OK]
 
-================================================================================
-SUMMARY OF VERIFIED CLAIMS
-================================================================================
-  [Claim A] Full-unit Parry-Shioda & Stickelberger (21/21 primes) : PASSED
-  [Claim B] Galois orbit = 8 & Stabilizer Q(z5,sqrt(-p)) (21/21)  : PASSED
-  [Claim C] CRT Rank = 1 & Parity w_{5p,1}(eta) = 1 (21/21)       : PASSED
-  [Claim D] Join Split, Q(sqrt(-5p)) Descent & dq = h/4 (21/21)   : PASSED (h=4: [11, 31, 71, 191, 311])
-  [Claim E] d=55 Join, C_55^3 Tree & Jacobi Frobenius Eigenvalues : PASSED
-  [Claim F] sum x*chi_{-5p}(x) == 8S(1) - 4C == -5p*h(-5p) (21/21): PASSED
-  [Geom 3]  Y x Y Endos, 0/10 C_55xX_55^2 Exclusion & H_{-55}(x)  : PASSED
-  [Geom 4]  Twisted Z_1 Hodge (0,5,5,0), J^3(Z_1) & 4-Cycle 1342  : PASSED
-  [Geom 5]  2a_r+3a_{r+2}≡0, Plurigenera m=1..10 & Terminal Ages  : PASSED
-================================================================================
+========================================================================================
+SUMMARY OF FINITE-RANGE VERIFICATION (p < 1000, 21 PRIMES & d = 55)
+========================================================================================
+  [EXACT INTEGER CHECK] Claim A (|eta|=p-1, %5p==0, Parry-Shioda, 21/21 primes) : PASSED
+  [EXACT INTEGER CHECK] Claim B (mset_orb=8 vs ord_orb=4(p-1), 21/21 primes)    : PASSED
+  [EXACT INTEGER CHECK] Claim C (Rank-1, w(eta)=1, 105811 G_std gens even, 21/21) : PASSED
+  [EXACT INTEGER CHECK] Claim D (Join, chi_{-5p} descent, dq=h/4, 21/21 primes) : PASSED (h=4: [11, 31, 71, 191, 311])
+  [EXACT INTEGER CHECK] Claim F (sum x*chi == 8S(1)-4C == -5p*h, 21/21 primes)  : PASSED
+  [EXACT INTEGER CHECK] d=55 Discrete Character, Z_1 Orbit & Reid-Tai (m=1..10) : PASSED
+  [NUMERICAL CHECK]     d=55 float64 Jacobi Sums & 80-dps H_{-55}(x) q-Series   : PASSED
+========================================================================================
 FINAL VERDICT: ALL PASSED
-================================================================================
+========================================================================================

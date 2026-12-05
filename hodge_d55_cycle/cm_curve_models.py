@@ -9,7 +9,17 @@ from pathlib import Path
 
 SPEC_PATH = Path(__file__).resolve().parent / "target_spec.json"
 
-# Exact Hilbert class polynomial H_{-55}(x) determined at 60-digit precision
+
+class VerificationError(RuntimeError):
+    """Raised when an exact arithmetic or structural check fails."""
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise VerificationError(message)
+
+
+# Exact Hilbert class polynomial H_{-55}(x) (verified against 80+ digit q-expansion)
 # H_{-55}(x) = x^4 + 13136684625*x^3 - 20948398473375*x^2
 #              + 172576736359017890625*x - 18577989025032784359375
 H_NEG55_COEFFS: tuple[int, int, int, int, int] = (
@@ -53,7 +63,7 @@ def eval_hilbert_class_poly_neg55(x: int, mod: int | None = None) -> int:
 
 
 def roots_hilbert_class_poly_mod_p(p: int) -> list[int]:
-    """Find all F_p-roots of H_{-55}(x) mod p (4 roots when p splits completely in H_{-55})."""
+    """Find all F_p-roots of H_{-55}(x) mod p."""
     return [x for x in range(p) if eval_hilbert_class_poly_neg55(x, mod=p) == 0]
 
 
@@ -61,7 +71,8 @@ def reduced_forms_disc_neg55() -> list[tuple[int, int, int]]:
     """Return the 4 reduced binary quadratic forms of discriminant D = -55."""
     D = -55
     forms = []
-    for a in range(1, math.isqrt(-D // 3) + 1):
+    a = 1
+    while 3 * a * a <= -D:
         for b in range(-a, a + 1):
             num = b * b - D
             if num % (4 * a) != 0:
@@ -71,6 +82,7 @@ def reduced_forms_disc_neg55() -> list[tuple[int, int, int]]:
                 continue
             if math.gcd(a, math.gcd(abs(b), c)) == 1:
                 forms.append((a, b, c))
+        a += 1
     return forms
 
 
@@ -80,9 +92,9 @@ def verify_z1_reid_tai_ages() -> list[Fraction]:
     for k in (1, 2, 3, 4):
         weights_mod5 = [(k * e) % 5 for e in (1, 2, 3)]
         age = Fraction(sum(weights_mod5), 5)
-        assert age > 1, f"Non-terminal Reid-Tai age at power {k}: {age}"
+        require(age > 1, f"Non-terminal Reid-Tai age at power {k}: {age}")
         ages.append(age)
-    assert tuple(ages) == Z1_SPEC["reid_tai_ages"]
+    require(tuple(ages) == Z1_SPEC["reid_tai_ages"], f"Unexpected Reid-Tai ages: {ages}")
     return ages
 
 
