@@ -2,9 +2,9 @@
 
 ## 1. Objective & Target Motive
 
-This directory contains the arithmetic and geometric specifications for constructing an explicit algebraic correspondence realizing the $4$-dimensional CM abelian subvariety
+This directory contains the arithmetic and working geometric target specifications for investigating an explicit algebraic correspondence toward the $4$-dimensional CM Hodge sub-structure
 $$M_{\alpha_1} \subset H^3(X_{55}^3), \qquad \alpha_1 = (1, 16, 26, 31, 36) \quad (\textstyle\sum_{x \in \alpha_1} x = 110 \equiv 0 \pmod{55}),$$
-and consequently lifting the cycle via the Shioda–Katsura join $X_{55}^3 \times X_{55}^3 \dashrightarrow X_{55}^8$ to the exceptional Hodge class $\eta_{55} = \alpha_1 \sqcup \alpha_2$ ($\alpha_2 = 12\alpha_1 \bmod 55 = (12, 27, 37, 42, 47)$).
+and its join relation with $\eta_{55} = \alpha_1 \sqcup \alpha_2$ ($\alpha_2 = 12\alpha_1 \bmod 55 = (12, 27, 37, 42, 47)$) on $X_{55}^8$. *(Note: Scheme-theoretic cycle realization on fixed Fermat hypersurfaces remains a working research target rather than an established theorem of the repository's discrete verification scripts; in particular, vanishing rational defect $\dim_{\mathbb{Q}}\mathfrak{B}_{55} = \dim_{\mathbb{Q}}G_{\mathrm{std}}(55) = 34$ in the formal character lattice does not by itself construct a geometric cycle on $X_{55}^8$.)*
 
 ## 2. Exact Hilbert Class Polynomial $H_{-55}(x)$
 

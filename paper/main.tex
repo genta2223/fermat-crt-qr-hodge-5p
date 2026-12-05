@@ -43,17 +43,16 @@ Write $\eta_{5p} = \alpha_1 \sqcup \alpha_2$, where $\alpha_r = \{x \in \eta_{5p
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Base Case $d = 55$: Pure Level-One Twisted Quotient $Z_1$]
-Let $Y = X_{55}^3 / G_{\alpha_1}$ be defined by $w^{55} = u_0^1 u_1^{16} u_2^{36} u_3^{26} u_4^{31}$ on $\sum_{i=0}^4 u_i = 0 \subset \mathbb{P}^4$, and let $\tau_1 = \tau \circ \mathrm{deck}^{11}$ be the twisted order-$5$ automorphism commuting with $\delta_5 = \mathrm{deck}^{11}$. Then:
+\begin{proposition}[Base Case $d = 55$: Character-Orbit Structure and Reid--Tai Weights]
+Let $a = (1, 16, 36, 26, 31)$ denote the ordered weight tuple associated with $\alpha_1$ on $X_{55}^3$, satisfying $31 \cdot a \equiv (31, 1, 16, 36, 26) \pmod{55}$ and $2a_r + 3a_{r+2} \equiv 0 \pmod{55}$ ($\det(2I+3P^2)=275$). At the discrete character-orbit and toric Reid--Tai weight level:
 \begin{enumerate}
-  \item The quotient threefold $Z_1 = Y / \langle \tau_1 \rangle$ has pure level-one $H^3$ Hodge numbers $(0,5,5,0)$ and intermediate Jacobian $J^3(Z_1) \sim E_{-55}^4 \times E_{-11}$, where $E_{-55}$ has Hilbert class polynomial
+  \item Under the twisted order-$5$ action $\tau_1 = \tau \circ \mathrm{deck}^{11}$, the invariant character space has row-$3$ Hodge counts $(0,5,5,0)$ (pure Hodge level $1$), on which multiplication by $u = 8$ ($\eta_{55}$) permutes the four $\delta_5$-eigenspaces via the $4$-cycle $1 \to 3 \to 4 \to 2 \to 1$. The Hilbert class polynomial for discriminant $-55$ is
   \[
-    H_{-55}(x) = x^4 + 13136684625\,x^3 - 20948398473375\,x^2 + 172576736359017890625\,x - 18577989025032784359375,
+    H_{-55}(x) = x^4 + 13136684625\,x^3 - 20948398473375\,x^2 + 172576736359017890625\,x - 18577989025032784359375.
   \]
-  and $\eta_{55}$ ($u=8$) permutes the $\delta_5$-eigenspaces of $E_{-55}^4$ via the $4$-cycle $1 \to 3 \to 4 \to 2 \to 1$.
-  \item Because $2a_r + 3a_{r+2} \equiv 0 \pmod{55}$ ($\det(2I+3P^2)=275$), any smooth resolution satisfies $P_m(\widetilde{Y}) = 1$ and $P_m(\widetilde{Z}_1) = \mathbf{1}_{5 \mid m}$, so $\kappa(\widetilde{Y}) = \kappa(\widetilde{Z}_1) = 0$ and $5K_{\widetilde{Z}_1} \sim 0$, while the $5$ isolated fixed points of $\tau_1$ over $P_1$ have strictly terminal Reid--Tai ages $6/5, 7/5, 8/5, 9/5 > 1$.
+  \item Exhaustive evaluation of the $10 \times 475$ boundary junior inequalities for $m = 1,\dots,10$ yields a unique surviving weight vector $v = (11m)^5$, giving formal plurigenus counts $1$ (on $Y$) and $\mathbf{1}_{5 \mid m}$ (under $\tau_1$-invariance), while the $5$ isolated fixed-point congruences over $P_1$ have strictly terminal Reid--Tai ages $6/5, 7/5, 8/5, 9/5 > 1$. Explicit geometric cycle realization on $X_{55}^3$ and $X_{55}^8$ remains an open target.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 \section{Computational Verification}
 All assertions are verified from first principles by running \texttt{python scripts/verify\_5p\_theorem.py} in \url{https://github.com/genta2223/fermat-crt-qr-hodge-5p}.
