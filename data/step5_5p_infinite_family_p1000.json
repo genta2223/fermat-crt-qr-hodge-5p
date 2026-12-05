@@ -1,0 +1,195 @@
+{
+  "n_primes_verified": 21,
+  "records": [
+    {
+      "p": 11,
+      "d": 55,
+      "length": 10,
+      "variety_dim": 8,
+      "orbit_length": 8,
+      "stab_order": 5
+    },
+    {
+      "p": 31,
+      "d": 155,
+      "length": 30,
+      "variety_dim": 28,
+      "orbit_length": 8,
+      "stab_order": 15
+    },
+    {
+      "p": 71,
+      "d": 355,
+      "length": 70,
+      "variety_dim": 68,
+      "orbit_length": 8,
+      "stab_order": 35
+    },
+    {
+      "p": 131,
+      "d": 655,
+      "length": 130,
+      "variety_dim": 128,
+      "orbit_length": 8,
+      "stab_order": 65
+    },
+    {
+      "p": 151,
+      "d": 755,
+      "length": 150,
+      "variety_dim": 148,
+      "orbit_length": 8,
+      "stab_order": 75
+    },
+    {
+      "p": 191,
+      "d": 955,
+      "length": 190,
+      "variety_dim": 188,
+      "orbit_length": 8,
+      "stab_order": 95
+    },
+    {
+      "p": 211,
+      "d": 1055,
+      "length": 210,
+      "variety_dim": 208,
+      "orbit_length": 8,
+      "stab_order": 105
+    },
+    {
+      "p": 251,
+      "d": 1255,
+      "length": 250,
+      "variety_dim": 248,
+      "orbit_length": 8,
+      "stab_order": 125
+    },
+    {
+      "p": 271,
+      "d": 1355,
+      "length": 270,
+      "variety_dim": 268,
+      "orbit_length": 8,
+      "stab_order": 135
+    },
+    {
+      "p": 311,
+      "d": 1555,
+      "length": 310,
+      "variety_dim": 308,
+      "orbit_length": 8,
+      "stab_order": 155
+    },
+    {
+      "p": 331,
+      "d": 1655,
+      "length": 330,
+      "variety_dim": 328,
+      "orbit_length": 8,
+      "stab_order": 165
+    },
+    {
+      "p": 431,
+      "d": 2155,
+      "length": 430,
+      "variety_dim": 428,
+      "orbit_length": 8,
+      "stab_order": 215
+    },
+    {
+      "p": 491,
+      "d": 2455,
+      "length": 490,
+      "variety_dim": 488,
+      "orbit_length": 8,
+      "stab_order": 245
+    },
+    {
+      "p": 571,
+      "d": 2855,
+      "length": 570,
+      "variety_dim": 568,
+      "orbit_length": 8,
+      "stab_order": 285
+    },
+    {
+      "p": 631,
+      "d": 3155,
+      "length": 630,
+      "variety_dim": 628,
+      "orbit_length": 8,
+      "stab_order": 315
+    },
+    {
+      "p": 691,
+      "d": 3455,
+      "length": 690,
+      "variety_dim": 688,
+      "orbit_length": 8,
+      "stab_order": 345
+    },
+    {
+      "p": 751,
+      "d": 3755,
+      "length": 750,
+      "variety_dim": 748,
+      "orbit_length": 8,
+      "stab_order": 375
+    },
+    {
+      "p": 811,
+      "d": 4055,
+      "length": 810,
+      "variety_dim": 808,
+      "orbit_length": 8,
+      "stab_order": 405
+    },
+    {
+      "p": 911,
+      "d": 4555,
+      "length": 910,
+      "variety_dim": 908,
+      "orbit_length": 8,
+      "stab_order": 455
+    },
+    {
+      "p": 971,
+      "d": 4855,
+      "length": 970,
+      "variety_dim": 968,
+      "orbit_length": 8,
+      "stab_order": 485
+    },
+    {
+      "p": 991,
+      "d": 4955,
+      "length": 990,
+      "variety_dim": 988,
+      "orbit_length": 8,
+      "stab_order": 495
+    }
+  ],
+  "d55_jacobi_mu10": [
+    {
+      "ell": 331,
+      "mu10_power": 9,
+      "err": 4.62e-15
+    },
+    {
+      "ell": 661,
+      "mu10_power": 0,
+      "err": 5.33e-15
+    },
+    {
+      "ell": 881,
+      "mu10_power": 8,
+      "err": 1.67e-15
+    },
+    {
+      "ell": 991,
+      "mu10_power": 7,
+      "err": 1.11e-15
+    }
+  ]
+}

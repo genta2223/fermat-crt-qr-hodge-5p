@@ -1,0 +1,28 @@
+{
+  "variety": "X_55^3",
+  "parent_variety": "X_55^8",
+  "degree": 55,
+  "eta_55": [1, 12, 16, 26, 27, 31, 36, 37, 42, 47],
+  "alpha_1": [1, 16, 26, 31, 36],
+  "alpha_2": [12, 27, 37, 42, 47],
+  "cm_descent": {
+    "reflex_field": "Q(sqrt(-55))",
+    "discriminant": -55,
+    "class_number": 4,
+    "class_group": "Z/4Z",
+    "stabilizer_order": 4,
+    "isogeny_type": "A ~ E^4"
+  },
+  "shioda_katsura_c55_3_tree": [
+    [1, 16, 38],
+    [17, 26, 12],
+    [43, 31, 36]
+  ],
+  "frobenius_anchors_l_mod_55_eq_1": [
+    {"l": 331, "cl_order": 2, "m1": null, "m2": {"k_mu10": 1, "A": -618, "B": -32, "norm": 109561}},
+    {"l": 661, "cl_order": 1, "m1": {"k_mu10": 0, "A": 42, "B": -4, "norm": 661}},
+    {"l": 881, "cl_order": 1, "m1": {"k_mu10": 1, "A": 2, "B": -8, "norm": 881}},
+    {"l": 991, "cl_order": 2, "m1": null, "m2": {"k_mu10": 3, "A": -1938, "B": -56, "norm": 982081}},
+    {"l": 1321, "cl_order": 1, "m1": {"k_mu10": 2, "A": -42, "B": -8, "norm": 1321}}
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "d55_cm_descent": {
+    "phi": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "stab_phi": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "fixed_subfield": "Q(sqrt(-55))",
+    "abelian_decomposition": "A ~ E^4 (E: elliptic curve with CM by Q(sqrt(-55)))"
+  },
+  "hodge_level_class_number_21primes": [
+    {
+      "p": 11,
+      "d": 55,
+      "q_plus": 2,
+      "q_minus": 3,
+      "delta_q": 1,
+      "h_neg_5p": 4,
+      "exact_match": true
+    },
+    {
+      "p": 31,
+      "d": 155,
+      "q_plus": 7,
+      "q_minus": 8,
+      "delta_q": 1,
+      "h_neg_5p": 4,
+      "exact_match": true
+    },
+    {
+      "p": 71,
+      "d": 355,
+      "q_plus": 17,
+      "q_minus": 18,
+      "delta_q": 1,
+      "h_neg_5p": 4,
+      "exact_match": true
+    },
+    {
+      "p": 131,
+      "d": 655,
+      "q_plus": 31,
+      "q_minus": 34,
+      "delta_q": 3,
+      "h_neg_5p": 12,
+      "exact_match": true
+    },
+    {
+      "p": 151,
+      "d": 755,
+      "q_plus": 36,
+      "q_minus": 39,
+      "delta_q": 3,
+      "h_neg_5p": 12,
+      "exact_match": true
+    },
+    {
+      "p": 191,
+      "d": 955,
+      "q_plus": 47,
+      "q_minus": 48,
+      "delta_q": 1,
+      "h_neg_5p": 4,
+      "exact_match": true
+    },
+    {
+      "p": 211,
+      "d": 1055,
+      "q_plus": 48,
+      "q_minus": 57,
+      "delta_q": 9,
+      "h_neg_5p": 36,
+      "exact_match": true
+    },
+    {
+      "p": 251,
+      "d": 1255,
+      "q_plus": 61,
+      "q_minus": 64,
+      "delta_q": 3,
+      "h_neg_5p": 12,
+      "exact_match": true
+    },
+    {
+      "p": 271,
+      "d": 1355,
+      "q_plus": 66,
+      "q_minus": 69,
+      "delta_q": 3,
+      "h_neg_5p": 12,
+      "exact_match": true
+    },
+    {
+      "p": 311,
+      "d": 1555,
+      "q_plus": 77,
+      "q_minus": 78,
+      "delta_q": 1,
+      "h_neg_5p": 4,
+      "exact_match": true
+    },
+    {
+      "p": 331,
+      "d": 1655,
+      "q_plus": 77,
+      "q_minus": 88,
+      "delta_q": 11,
+      "h_neg_5p": 44,
+      "exact_match": true
+    },
+    {
+      "p": 431,
+      "d": 2155,
+      "q_plus": 106,
+      "q_minus": 109,
+      "delta_q": 3,
+      "h_neg_5p": 12,
+      "exact_match": true
+    },
+    {
+      "p": 491,
+      "d": 2455,
+      "q_plus": 119,
+      "q_minus": 126,
+      "delta_q": 7,
+      "h_neg_5p": 28,
+      "exact_match": true
+    },
+    {
+      "p": 571,
+      "d": 2855,
+      "q_plus": 135,
+      "q_minus": 150,
+      "delta_q": 15,
+      "h_neg_5p": 60,
+      "exact_match": true
+    },
+    {
+      "p": 631,
+      "d": 3155,
+      "q_plus": 155,
+      "q_minus": 160,
+      "delta_q": 5,
+      "h_neg_5p": 20,
+      "exact_match": true
+    },
+    {
+      "p": 691,
+      "d": 3455,
+      "q_plus": 166,
+      "q_minus": 179,
+      "delta_q": 13,
+      "h_neg_5p": 52,
+      "exact_match": true
+    },
+    {
+      "p": 751,
+      "d": 3755,
+      "q_plus": 185,
+      "q_minus": 190,
+      "delta_q": 5,
+      "h_neg_5p": 20,
+      "exact_match": true
+    },
+    {
+      "p": 811,
+      "d": 4055,
+      "q_plus": 194,
+      "q_minus": 211,
+      "delta_q": 17,
+      "h_neg_5p": 68,
+      "exact_match": true
+    },
+    {
+      "p": 911,
+      "d": 4555,
+      "q_plus": 226,
+      "q_minus": 229,
+      "delta_q": 3,
+      "h_neg_5p": 12,
+      "exact_match": true
+    },
+    {
+      "p": 971,
+      "d": 4855,
+      "q_plus": 240,
+      "q_minus": 245,
+      "delta_q": 5,
+      "h_neg_5p": 20,
+      "exact_match": true
+    },
+    {
+      "p": 991,
+      "d": 4955,
+      "q_plus": 244,
+      "q_minus": 251,
+      "delta_q": 7,
+      "h_neg_5p": 28,
+      "exact_match": true
+    }
+  ],
+  "fermat_curve_scan": {
+    "55": {
+      "scanned_primitive_triples": 415,
+      "matches": 0
+    },
+    "110": {
+      "scanned_primitive_triples": 1440,
+      "matches": 0
+    },
+    "165": {
+      "scanned_primitive_triples": 3350,
+      "matches": 0
+    },
+    "220": {
+      "scanned_primitive_triples": 5760,
+      "matches": 0
+    }
+  },
+  "frob_jacobi_cl55": [
+    {
+      "l": 331,
+      "abs_sq": 331.0,
+      "re": 8.68216,
+      "im": -15.98812,
+      "cl_order": 2,
+      "m1": null,
+      "m2": {
+        "k_mu10": 1,
+        "A": -618,
+        "B": -32,
+        "norm": 109561
+      }
+    },
+    {
+      "l": 661,
+      "abs_sq": 661.0,
+      "re": 21.0,
+      "im": -14.8324,
+      "cl_order": 1,
+      "m1": {
+        "k_mu10": 0,
+        "A": 42,
+        "B": -4,
+        "norm": 661
+      },
+      "m2": {
+        "k_mu10": 0,
+        "A": 442,
+        "B": -168,
+        "norm": 436921
+      }
+    },
+    {
+      "l": 881,
+      "abs_sq": 881.0,
+      "re": 18.24555,
+      "im": -23.41154,
+      "cl_order": 1,
+      "m1": {
+        "k_mu10": 1,
+        "A": 2,
+        "B": -8,
+        "norm": 881
+      },
+      "m2": {
+        "k_mu10": 2,
+        "A": -1758,
+        "B": -16,
+        "norm": 776161
+      }
+    },
+    {
+      "l": 991,
+      "abs_sq": 991.0,
+      "re": 27.2757,
+      "im": -15.71738,
+      "cl_order": 2,
+      "m1": null,
+      "m2": {
+        "k_mu10": 3,
+        "A": -1938,
+        "B": -56,
+        "norm": 982081
+      }
+    },
+    {
+      "l": 1321,
+      "abs_sq": 1321.0,
+      "re": 21.72354,
+      "im": -29.13911,
+      "cl_order": 1,
+      "m1": {
+        "k_mu10": 2,
+        "A": -42,
+        "B": -8,
+        "norm": 1321
+      },
+      "m2": {
+        "k_mu10": 4,
+        "A": -878,
+        "B": 336,
+        "norm": 1745041
+      }
+    }
+  ],
+  "plot_path": "/content/drive/MyDrive/hodge/lighthouse_20261204/geom2_d55_cm_descent_and_class_number.png"
+}
