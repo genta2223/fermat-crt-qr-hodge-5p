@@ -1,0 +1,763 @@
+{
+  "scan": "pillar3_Lmin_survey_and_d420_infeasibility_audit",
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "solver": "scipy.optimize.milp (HiGHS)"
+  },
+  "k2_Lmin_survey": [
+    {
+      "d": 12,
+      "mods": [
+        4,
+        3
+      ],
+      "mmrv_table1_ell_2d_ub": 3,
+      "L_min_any": {
+        "d": 12,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 3,
+        "distinct_count": 3,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 4,
+        "exponents": [
+          1,
+          8,
+          9
+        ],
+        "elapsed_s": 0.014
+      },
+      "L_min_even": {
+        "d": 12,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 4,
+        "distinct_count": 4,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 4,
+        "exponents": [
+          1,
+          6,
+          8,
+          9
+        ],
+        "elapsed_s": 0.007
+      }
+    },
+    {
+      "d": 15,
+      "mods": [
+        3,
+        5
+      ],
+      "mmrv_table1_ell_2d_ub": 4,
+      "L_min_any": {
+        "d": 15,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 4,
+        "distinct_count": 4,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 8,
+        "exponents": [
+          1,
+          7,
+          10,
+          12
+        ],
+        "elapsed_s": 0.013
+      },
+      "L_min_even": {
+        "d": 15,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 4,
+        "distinct_count": 4,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 8,
+        "exponents": [
+          1,
+          6,
+          10,
+          13
+        ],
+        "elapsed_s": 0.012
+      }
+    },
+    {
+      "d": 20,
+      "mods": [
+        4,
+        5
+      ],
+      "mmrv_table1_ell_2d_ub": 3,
+      "L_min_any": {
+        "d": 20,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 3,
+        "distinct_count": 3,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 8,
+        "exponents": [
+          1,
+          13,
+          16
+        ],
+        "elapsed_s": 0.025
+      },
+      "L_min_even": {
+        "d": 20,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 4,
+        "distinct_count": 4,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 8,
+        "exponents": [
+          1,
+          12,
+          13,
+          14
+        ],
+        "elapsed_s": 0.024
+      }
+    },
+    {
+      "d": 21,
+      "mods": [
+        3,
+        7
+      ],
+      "mmrv_table1_ell_2d_ub": 4,
+      "L_min_any": {
+        "d": 21,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 4,
+        "distinct_count": 4,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 12,
+        "exponents": [
+          1,
+          4,
+          18,
+          19
+        ],
+        "elapsed_s": 0.012
+      },
+      "L_min_even": {
+        "d": 21,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 4,
+        "distinct_count": 4,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 12,
+        "exponents": [
+          1,
+          4,
+          18,
+          19
+        ],
+        "elapsed_s": 0.023
+      }
+    },
+    {
+      "d": 28,
+      "mods": [
+        4,
+        7
+      ],
+      "mmrv_table1_ell_2d_ub": 4,
+      "L_min_any": {
+        "d": 28,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 4,
+        "distinct_count": 4,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 12,
+        "exponents": [
+          1,
+          9,
+          21,
+          25
+        ],
+        "elapsed_s": 0.012
+      },
+      "L_min_even": {
+        "d": 28,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 4,
+        "distinct_count": 4,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 12,
+        "exponents": [
+          1,
+          9,
+          21,
+          25
+        ],
+        "elapsed_s": 0.01
+      }
+    },
+    {
+      "d": 33,
+      "mods": [
+        3,
+        11
+      ],
+      "mmrv_table1_ell_2d_ub": 6,
+      "L_min_any": {
+        "d": 33,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 6,
+        "distinct_count": 6,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 20,
+        "exponents": [
+          1,
+          4,
+          16,
+          22,
+          25,
+          31
+        ],
+        "elapsed_s": 0.051
+      },
+      "L_min_even": {
+        "d": 33,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 6,
+        "distinct_count": 6,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 20,
+        "exponents": [
+          1,
+          4,
+          16,
+          22,
+          25,
+          31
+        ],
+        "elapsed_s": 0.043
+      }
+    },
+    {
+      "d": 35,
+      "mods": [
+        5,
+        7
+      ],
+      "mmrv_table1_ell_2d_ub": 8,
+      "L_min_any": {
+        "d": 35,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 8,
+        "distinct_count": 8,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 24,
+        "exponents": [
+          1,
+          10,
+          12,
+          17,
+          21,
+          22,
+          26,
+          31
+        ],
+        "elapsed_s": 0.181
+      },
+      "L_min_even": {
+        "d": 35,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 8,
+        "distinct_count": 8,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 24,
+        "exponents": [
+          1,
+          10,
+          12,
+          17,
+          21,
+          22,
+          26,
+          31
+        ],
+        "elapsed_s": 0.056
+      }
+    },
+    {
+      "d": 39,
+      "mods": [
+        3,
+        13
+      ],
+      "mmrv_table1_ell_2d_ub": 6,
+      "L_min_any": {
+        "d": 39,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 6,
+        "distinct_count": 6,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 24,
+        "exponents": [
+          1,
+          16,
+          19,
+          22,
+          28,
+          31
+        ],
+        "elapsed_s": 0.039
+      },
+      "L_min_even": {
+        "d": 39,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 6,
+        "distinct_count": 6,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 24,
+        "exponents": [
+          1,
+          7,
+          16,
+          22,
+          34,
+          37
+        ],
+        "elapsed_s": 0.074
+      }
+    },
+    {
+      "d": 44,
+      "mods": [
+        4,
+        11
+      ],
+      "mmrv_table1_ell_2d_ub": 7,
+      "L_min_any": {
+        "d": 44,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 7,
+        "distinct_count": 7,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 20,
+        "exponents": [
+          1,
+          13,
+          17,
+          25,
+          29,
+          33,
+          36
+        ],
+        "elapsed_s": 0.092
+      },
+      "L_min_even": {
+        "d": 44,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 8,
+        "distinct_count": 8,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 20,
+        "exponents": [
+          1,
+          10,
+          13,
+          17,
+          24,
+          33,
+          37,
+          41
+        ],
+        "elapsed_s": 0.068
+      }
+    },
+    {
+      "d": 51,
+      "mods": [
+        3,
+        17
+      ],
+      "mmrv_table1_ell_2d_ub": 10,
+      "L_min_any": {
+        "d": 51,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 10,
+        "distinct_count": 10,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 32,
+        "exponents": [
+          1,
+          10,
+          13,
+          19,
+          22,
+          34,
+          36,
+          37,
+          40,
+          43
+        ],
+        "elapsed_s": 0.141
+      },
+      "L_min_even": {
+        "d": 51,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 10,
+        "distinct_count": 10,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 32,
+        "exponents": [
+          1,
+          4,
+          7,
+          19,
+          24,
+          34,
+          37,
+          40,
+          43,
+          46
+        ],
+        "elapsed_s": 0.078
+      }
+    },
+    {
+      "d": 52,
+      "mods": [
+        4,
+        13
+      ],
+      "mmrv_table1_ell_2d_ub": 7,
+      "L_min_any": {
+        "d": 52,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 7,
+        "distinct_count": 7,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 24,
+        "exponents": [
+          1,
+          17,
+          21,
+          28,
+          29,
+          41,
+          45
+        ],
+        "elapsed_s": 0.041
+      },
+      "L_min_even": {
+        "d": 52,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 8,
+        "distinct_count": 8,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 24,
+        "exponents": [
+          1,
+          5,
+          9,
+          14,
+          41,
+          44,
+          45,
+          49
+        ],
+        "elapsed_s": 0.082
+      }
+    },
+    {
+      "d": 55,
+      "mods": [
+        5,
+        11
+      ],
+      "mmrv_table1_ell_2d_ub": 10,
+      "L_min_any": {
+        "d": 55,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 10,
+        "distinct_count": 10,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 40,
+        "exponents": [
+          1,
+          3,
+          16,
+          23,
+          26,
+          31,
+          36,
+          38,
+          48,
+          53
+        ],
+        "elapsed_s": 0.127
+      },
+      "L_min_even": {
+        "d": 55,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 10,
+        "distinct_count": 10,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 40,
+        "exponents": [
+          1,
+          3,
+          16,
+          23,
+          26,
+          31,
+          36,
+          38,
+          48,
+          53
+        ],
+        "elapsed_s": 0.09
+      }
+    },
+    {
+      "d": 65,
+      "mods": [
+        5,
+        13
+      ],
+      "mmrv_table1_ell_2d_ub": 16,
+      "L_min_any": {
+        "d": 65,
+        "require_even": false,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 16,
+        "distinct_count": 16,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 48,
+        "exponents": [
+          1,
+          7,
+          11,
+          16,
+          20,
+          22,
+          27,
+          31,
+          37,
+          40,
+          42,
+          46,
+          50,
+          52,
+          57,
+          61
+        ],
+        "elapsed_s": 0.333
+      },
+      "L_min_even": {
+        "d": 65,
+        "require_even": true,
+        "max_len_cap": null,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "proven_optimal": true,
+        "L_min": 16,
+        "distinct_count": 16,
+        "multiplicity_free": true,
+        "w_k": 1,
+        "all_units_verified": 48,
+        "exponents": [
+          1,
+          2,
+          7,
+          15,
+          20,
+          22,
+          27,
+          31,
+          36,
+          40,
+          41,
+          46,
+          52,
+          57,
+          61,
+          62
+        ],
+        "elapsed_s": 0.251
+      }
+    }
+  ],
+  "d420_infeasibility_audit": {
+    "even_L_le_14": {
+      "d": 420,
+      "require_even": true,
+      "max_len_cap": 14,
+      "status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "infeasible": true,
+      "elapsed_s": 42.372
+    },
+    "any_L_le_14": {
+      "d": 420,
+      "require_even": false,
+      "max_len_cap": 14,
+      "status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "infeasible": true,
+      "elapsed_s": 29.823
+    },
+    "any_L_le_15": {
+      "d": 420,
+      "require_even": false,
+      "max_len_cap": 15,
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "proven_optimal": true,
+      "L_min": 15,
+      "distinct_count": 15,
+      "multiplicity_free": true,
+      "w_k": 1,
+      "all_units_verified": 96,
+      "exponents": [
+        1,
+        28,
+        33,
+        37,
+        57,
+        121,
+        213,
+        232,
+        268,
+        269,
+        337,
+        353,
+        372,
+        413,
+        416
+      ],
+      "elapsed_s": 23.396
+    }
+  },
+  "total_elapsed_s": 97.51
+}

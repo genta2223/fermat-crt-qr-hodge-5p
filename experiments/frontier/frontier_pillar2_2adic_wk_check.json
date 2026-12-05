@@ -1,0 +1,240 @@
+{
+  "scan": "pillar2_2adic_integrality_and_wk_check",
+  "results": [
+    {
+      "d": 12,
+      "k": 2,
+      "mods": [
+        4,
+        3
+      ],
+      "xi_1_size": 1,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 4,
+      "elapsed_s": 0.0
+    },
+    {
+      "d": 15,
+      "k": 2,
+      "mods": [
+        3,
+        5
+      ],
+      "xi_1_size": 2,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 4,
+      "elapsed_s": 0.0
+    },
+    {
+      "d": 20,
+      "k": 2,
+      "mods": [
+        4,
+        5
+      ],
+      "xi_1_size": 2,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 4,
+      "elapsed_s": 0.0
+    },
+    {
+      "d": 21,
+      "k": 2,
+      "mods": [
+        3,
+        7
+      ],
+      "xi_1_size": 3,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 4,
+      "elapsed_s": 0.0
+    },
+    {
+      "d": 28,
+      "k": 2,
+      "mods": [
+        4,
+        7
+      ],
+      "xi_1_size": 3,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 8,
+      "elapsed_s": 0.0
+    },
+    {
+      "d": 33,
+      "k": 2,
+      "mods": [
+        3,
+        11
+      ],
+      "xi_1_size": 5,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 8,
+      "elapsed_s": 0.0
+    },
+    {
+      "d": 35,
+      "k": 2,
+      "mods": [
+        5,
+        7
+      ],
+      "xi_1_size": 6,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 8,
+      "elapsed_s": 0.0
+    },
+    {
+      "d": 39,
+      "k": 2,
+      "mods": [
+        3,
+        13
+      ],
+      "xi_1_size": 6,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 8,
+      "elapsed_s": 0.0
+    },
+    {
+      "d": 55,
+      "k": 2,
+      "mods": [
+        5,
+        11
+      ],
+      "xi_1_size": 10,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 12,
+      "elapsed_s": 0.01
+    },
+    {
+      "d": 65,
+      "k": 2,
+      "mods": [
+        5,
+        13
+      ],
+      "xi_1_size": 12,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 16,
+      "elapsed_s": 0.01
+    },
+    {
+      "d": 420,
+      "k": 4,
+      "mods": [
+        4,
+        3,
+        5,
+        7
+      ],
+      "xi_1_size": 6,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 60,
+      "elapsed_s": 1.91
+    },
+    {
+      "d": 660,
+      "k": 4,
+      "mods": [
+        4,
+        3,
+        5,
+        11
+      ],
+      "xi_1_size": 10,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 118,
+      "elapsed_s": 5.47
+    },
+    {
+      "d": 780,
+      "k": 4,
+      "mods": [
+        4,
+        3,
+        5,
+        13
+      ],
+      "xi_1_size": 12,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 132,
+      "elapsed_s": 8.38
+    },
+    {
+      "d": 924,
+      "k": 4,
+      "mods": [
+        4,
+        3,
+        7,
+        11
+      ],
+      "xi_1_size": 15,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 144,
+      "elapsed_s": 14.22
+    },
+    {
+      "d": 1155,
+      "k": 4,
+      "mods": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "xi_1_size": 30,
+      "w_k_on_G_std_failures": 0,
+      "2adic_power_needed_Bd": 0,
+      "2adic_power_needed_Bd_even": 0,
+      "integer_witness_found": true,
+      "witness_even_L": 204,
+      "elapsed_s": 15.89
+    }
+  ]
+}
