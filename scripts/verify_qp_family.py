@@ -260,11 +260,13 @@ def verify_qp_doubly_infinite_family() -> tuple[int, int]:
     )
 
     coset_cache: dict[int, tuple[int, tuple[set[int], set[int], set[int], set[int]]]] = {}
+    seen_pairs: set[tuple[int, int]] = set()
     total_g_std_generators = 0
 
     for idx, rec in enumerate(records, start=1):
         q = int(rec["q"])
         p = int(rec["p"])
+        seen_pairs.add((q, p))
         d = q * p
         require(d == int(rec["d"]), f"Record {idx}: d mismatch ({d} != {rec['d']})")
         require(is_prime(q) and is_prime(p) and q != p, f"Record {idx}: non-distinct/non-prime ({q}, {p})")
@@ -364,6 +366,14 @@ def verify_qp_doubly_infinite_family() -> tuple[int, int]:
         )
         val_chi_plus = next(iter(q_vals_by_chi[1]))
         val_chi_minus = next(iter(q_vals_by_chi[-1]))
+        require(
+            8 * val_chi_plus == 4 * slice_len - h_qp,
+            f"Record {idx}: signed class-number formula failed on chi=+1: 8*{val_chi_plus} != 4*{slice_len} - {h_qp}",
+        )
+        require(
+            8 * val_chi_minus == 4 * slice_len + h_qp,
+            f"Record {idx}: signed class-number formula failed on chi=-1: 8*{val_chi_minus} != 4*{slice_len} + {h_qp}",
+        )
         q_pos = min(val_chi_plus, val_chi_minus)
         q_neg = max(val_chi_plus, val_chi_minus)
         dq = q_neg - q_pos
@@ -375,6 +385,7 @@ def verify_qp_doubly_infinite_family() -> tuple[int, int]:
         require(dq == expected_dq and dq % 2 == 1, f"Record {idx}: dq={dq} != h/4={expected_dq} or even")
         require(bool(rec["ok_A"]) and bool(rec["odd_dq"]) and bool(rec["all_passed"]), f"Record {idx}: flags false")
 
+    require(len(seen_pairs) == 33, f"Expected 33 distinct (q, p) pairs, got {len(seen_pairs)}")
     return len(records), total_g_std_generators
 
 
@@ -469,6 +480,15 @@ def verify_4prime_crt_qr_family() -> int:
         ]
         require(len(coset_reps_32) == 32, f"Expected 32 coset reps at d={d}")
 
+        # Independent binary quadratic form class numbers for D = -d (≡ 1 mod 4) and D_sub = -q*p3 (≡ 1 mod 4)
+        require((-d) % 4 == 1, f"-d={-d} not ≡ 1 (mod 4)")
+        h_all = class_number_neg_disc(-d)
+        h_qp3 = class_number_neg_disc(-(q * p3))
+
+        require(h_all == int(rec["h_all"]), f"h(-{d}) mismatch: {h_all} != {rec['h_all']}")
+        require(h_qp3 == int(rec["h_qp3"]), f"h(-{q * p3}) mismatch: {h_qp3} != {rec['h_qp3']}")
+        require(h_all % 32 == 0 and bool(rec["div_by_32"]), f"32 does not divide h(-{d})={h_all}")
+
         # Since every element of Stab(alpha_1) permutes alpha_1 and alpha_2 as sets,
         # sum_{x in alpha_r} (u*x mod d) is strictly constant on each of the 32 cosets!
         target_eta_sum = exact_div(d * L, 2, f"d*L/2 at d={d}")
@@ -482,14 +502,19 @@ def verify_4prime_crt_qr_family() -> int:
             q_a2 = exact_div(s_a2, d, f"sum(u*alpha2)/d at u={u}, d={d}")
             require(q_a1 + q_a2 == m, f"Slice complementarity failed at u={u}, d={d}")
 
-            chi_full = (
+            chi_d_u = (
                 legendre_symbol(u, q)
                 * legendre_symbol(u, p1)
                 * legendre_symbol(u, p2)
                 * legendre_symbol(u, p3)
             )
-            chi_sub = legendre_symbol(u, q) * legendre_symbol(u, p3)
-            key = ("+" if chi_full == 1 else "-") + ("+" if chi_sub == 1 else "-")
+            chi_qp3_u = legendre_symbol(u, q) * legendre_symbol(u, p3)
+            require(
+                32 * q_a1 == 16 * m - h_all * chi_d_u - 4 * h_qp3 * chi_qp3_u,
+                f"32-coset signed class-number formula failed at d={d}, u={u}: "
+                f"32*{q_a1} != 16*{m} - {h_all}*({chi_d_u}) - 4*{h_qp3}*({chi_qp3_u})",
+            )
+            key = ("+" if chi_d_u == 1 else "-") + ("+" if chi_qp3_u == 1 else "-")
             q_alpha1_by_biquad[key].add(q_a1)
 
         # Verify 4-valued biquadratic descent matching recorded `q_values_4`
@@ -502,17 +527,6 @@ def verify_4prime_crt_qr_family() -> int:
             )
             recomputed_q4[key] = next(iter(q_alpha1_by_biquad[key]))
         require(recomputed_q4 == recorded_q4, f"q_values_4 mismatch at d={d}: {recomputed_q4} != {recorded_q4}")
-
-        # Independent binary quadratic form class numbers for D = -d (≡ 1 mod 4) and D_sub = -q*p3 (≡ 1 mod 4)
-        # Wait: -d = -q * p1 * p2 * p3. Let's check (-d) mod 4:
-        # q ≡ 1 (mod 4), p1, p2, p3 ≡ 3 (mod 4) => p1*p2*p3 ≡ 27 ≡ 3 (mod 4) => d ≡ 3 (mod 4) => -d ≡ 1 (mod 4)!
-        require((-d) % 4 == 1, f"-d={-d} not ≡ 1 (mod 4)")
-        h_all = class_number_neg_disc(-d)
-        h_qp3 = class_number_neg_disc(-(q * p3))
-
-        require(h_all == int(rec["h_all"]), f"h(-{d}) mismatch: {h_all} != {rec['h_all']}")
-        require(h_qp3 == int(rec["h_qp3"]), f"h(-{q * p3}) mismatch: {h_qp3} != {rec['h_qp3']}")
-        require(h_all % 32 == 0 and bool(rec["div_by_32"]), f"32 does not divide h(-{d})={h_all}")
 
         dq_all = exact_div(h_all, 16, f"h(-{d})/16")
         dq_qp3 = exact_div(h_qp3, 4, f"h(-{q * p3})/4")

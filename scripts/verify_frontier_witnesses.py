@@ -148,15 +148,22 @@ def verify_wk_vanishes_on_g_std(d: int, w_support: set[int]) -> int:
     """Verify w_k(g) ≡ 0 (mod 2) on all generators of G_std(d) = <D_d, U_{p | d} S_p>_Z."""
     checked = 0
 
-    # 1. Complementary pairs (a, d - a) and half-period singleton (d/2,) when 2 | d
+    # 1. Complementary pair generators D_d: e_a + e_{d - a} (including 2*e_{d/2} at a = d/2 when 2 | d)
     for a in range(1, d // 2 + 1):
         b = d - a
-        tup = (a,) if a == b else (a, b)
+        tup = (a, b)
         w_val = sum(1 for t in tup if t in w_support) % 2
         require(w_val == 0, f"D_d generator {tup} failed w_k vanishing at d={d}")
         checked += 1
 
-    # 2. Prime distribution relations S_p for every prime p | d:
+    # 2. Separate half-period singleton check (when 2 | d) for the even-length adjustment lemma:
+    #    w_k(e_{d/2}) == 0 because d/2 is not a unit in (Z/dZ)* while E_k(d) subset (Z/dZ)*.
+    if d % 2 == 0:
+        half_elem = exact_div(d, 2, f"d/2 for even d={d}")
+        w_half = 1 if half_elem in w_support else 0
+        require(w_half == 0, f"Half-period singleton e_{{d/2}} ({half_elem}) failed w_k(e_{{d/2}}) == 0 at d={d}")
+
+    # 3. Prime distribution relations S_p for every prime p | d:
     #    g_{p, x} = sum_{j=0}^{p-1} [x + j*(d/p) mod d] + [(-p*x) mod d] whenever p*x != 0 (mod d).
     for p in distinct_prime_factors(d):
         step = exact_div(d, p, f"d/p for d={d}, p={p}")
@@ -169,7 +176,7 @@ def verify_wk_vanishes_on_g_std(d: int, w_support: set[int]) -> int:
             require(w_val == 0, f"S_{p} generator at x={x} failed w_k vanishing at d={d}")
             checked += 1
 
-    # 3. Proper-divisor lift check (confirming w_k vanishes on all oldcharacters lifted from d' | d, d' < d):
+    # 4. Proper-divisor lift check (confirming w_k vanishes on all oldcharacters lifted from d' | d, d' < d):
     #    Every element supported on multiples of g > 1 (g | d) has zero intersection with E_k(d) subset (Z/dZ)*.
     for x in w_support:
         require(math.gcd(x, d) == 1, f"Non-unit {x} in w_k support at d={d}")
