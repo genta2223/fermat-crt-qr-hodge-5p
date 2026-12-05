@@ -69,6 +69,9 @@ The directory `experiments/frontier/` archives standalone empirical and computat
 - **Pillar 2 — 2-Adic Integrality & $w_k$ Check (`frontier_pillar2_2adic_wk_check.json`)**: Across all 15 tested minimal moduli — 10 at $k = 2$ ($d \in \{12, 15, 20, 21, 28, 33, 35, 39, 55, 65\}$) and 5 at $k = 4$ ($d \in \{420, 660, 780, 924, 1155\}$) — verifies $w_k(G_{\mathrm{std}}(d)) = 0$, $2^0$ 2-adic denominator requirement (`2adic_power_needed = 0` both with and without even-length parity) for the non-unit correction to the Aoki–MMRV primitive part $\xi_{d,1}$, and explicit even-length integral Hodge witnesses ($w_k = 1$) verified over all units.
 - **Pillar 3 — $L_{\min}(d)$ Survey & $d = 420$ Infeasibility Audit (`frontier_pillar3_Lmin_survey_and_d420_cert.json`)**: Across all 13 $k = 2$ degrees ($d \in \{12, 15, 20, 21, 28, 33, 35, 39, 44, 51, 52, 55, 65\}$), $L_{\min}^{\mathrm{any}}(d)$ matches the MMRV (2026) Table 1 upper bound $\ell_{2,d}$ with multiplicity-free minimal even-length witnesses in every case; at $d = 420$ (over all 419 variables, $0 \le v_a \le 14$, under symmetry breaking $v_1 \ge 1$), HiGHS MILP reports infeasibility for $L \le 14$ (`any` and `even`) and extracts an exact multiplicity-free odd-length witness of length $15$, yielding $L_{\min}^{\mathrm{any}}(420) = 15$ and $L_{\min}^{\mathrm{even}}(420) = 16$.
 - **Pillar 3 — Next $k = 4$ Moduli Search (`frontier_pillar3_k4_next_moduli.json`, $d \in \{660, 780, 924\}$)**: Under 120-second HiGHS MILP budgets per modulus (`require_even = false`), extracts multiplicity-free nonnegative $w_4 = 1$ Hodge witnesses at $d = 660$ ($L_{\mathrm{best}} = 34$, MIP dual bound $9.0$, verified across all 160 units; compressed from the $L = 118$ integral witness in Scan 11) and at $d = 924$ ($L_{\mathrm{best}} = 19$, MIP dual bound $8.0$, verified across all 240 units, yielding an even-length $L = 20$ witness upon adjoining the half-period element $d/2 = 462$; compressed from $L = 144$), while $d = 780$ reaches the 120-second time limit without a primal MILP incumbent (retaining the $L = 132$ integral witness from Scan 11).
+- **Canonical Complement-Free $k = 4$ Witnesses, $d = 420$ LP Model, & Even-Length Atomic Quotient (`frontier_clean_witnesses_cert.json`, `d420_L_le_14_infeas.lp`)**: Archives canonical zero-complement-pair (`complement_pairs = 0`) $k = 4$ witnesses (`d420_odd` $L = 15$, `d420_even` $L = 16$, `d660_even` $L = 32$, `d780_even` $L = 132$, `d924_odd` $L = 17$, `d924_even` $L = 18$, `d1155_even` $L = 146$; verified by `scripts/verify_frontier_witnesses.py`) together with the standalone CPLEX LP feasibility model `d420_L_le_14_infeas.lp` ($L \le 14$, $v_1 \ge 1$, $0 \le v_a \le 14$). Here the even-length atomic formal quotient is defined strictly as
+  $$P_d^{\mathrm{even}} = B_d^{\mathrm{even}} \big/ \bigl((G_{\mathrm{std}}(d) + \mathrm{Old}_d) \cap B_d^{\mathrm{even}}\bigr),$$
+  onto which $w_k$ restricts cleanly since $w_k$ vanishes on $G_{\mathrm{std}}(d) + \mathrm{Old}_d$.
 
 **Relation to Classical Literature & Scope of Contributions**: The underlying 2-primary class-group divisibilities ($h(-qp) \equiv 4 \pmod 8$ and $\operatorname{Cl}(\mathbb{Q}(\sqrt{-qp}))_{(2)} \cong \mathbb{Z}/4\mathbb{Z}$, as well as $32 \mid h(-qp_1p_2p_3)$ under tournament reciprocity conditions) and the universal distribution 2-torsion rank formula ($2^{\omega(d)-1} - 1$ for $d \not\equiv 2 \pmod 4$ and $2^{\omega(d)-2}$ for $d \equiv 2 \pmod 4$) align with classical results in algebraic number theory and cyclotomic/Fermat cohomology (Rédei–Reichardt 1934, Yamamoto 1975, Morton 1979, Kubert 1979, Sinnott 1980, Brown 1981, Aoki 1983, Lu 2015). Within this classical framework, the specific focus of this repository is on: (i) constructing explicit, multiplicity-free nonnegative CRT–QR Fermat Hodge characters, (ii) establishing exact identities linking sub-character Hodge levels ($\Delta q$) to imaginary quadratic class numbers, and (iii) certifying formal gap non-membership ($\notin G_{\mathrm{std}}(d)$) via explicit $\mathbb{F}_2$-linear parity functionals.
 
@@ -91,7 +94,9 @@ fermat-crt-qr-hodge-5p/
 │   └── figures/
 │       └── *.png (6 figures)
 ├── scripts/
-│   └── verify_5p_theorem.py
+│   ├── verify_5p_theorem.py
+│   ├── verify_qp_family.py
+│   └── verify_frontier_witnesses.py
 ├── paper/
 │   ├── main.tex
 │   └── claims_A_to_F_certificate.txt
@@ -111,10 +116,12 @@ fermat-crt-qr-hodge-5p/
     │   └── verify_formal_lattice_44_51_52_55.py
     └── frontier/
         ├── CHECKSUMS.sha256
+        ├── d420_L_le_14_infeas.lp
         ├── frontier_4prime_atomic_extraction.json
         ├── frontier_4prime_crt_qr_family.json
         ├── frontier_cheat_machine_4prime_min.json
         ├── frontier_cheat_machine_d1155_lns.json
+        ├── frontier_clean_witnesses_cert.json
         ├── frontier_d4p_atomic_scan.json
         ├── frontier_d65_120_scan.json
         ├── frontier_old_new_atoms_d150_210.json
@@ -133,6 +140,11 @@ fermat-crt-qr-hodge-5p/
 
 ```bash
 python -O scripts/verify_5p_theorem.py
+python -O scripts/verify_qp_family.py
+python -O scripts/verify_frontier_witnesses.py
 ```
 
-Expected final output: `FINAL VERDICT: ALL PASSED`.
+Expected final outputs:
+- `verify_5p_theorem.py`: `FINAL VERDICT: ALL PASSED`
+- `verify_qp_family.py`: `FINAL VERDICT: ALL QP & 4-PRIME FAMILY CHECKS PASSED` (verifies all 33 $(q, p)$ pairs and both 4-prime CRT–QR tuples in pure integer arithmetic)
+- `verify_frontier_witnesses.py`: `FINAL VERDICT: ALL FRONTIER WITNESS CHECKS PASSED` (verifies all 26 $k = 2$ minimal-length witnesses across 13 degrees and all 7 canonical complement-free $k = 4$ witnesses in pure integer arithmetic)
