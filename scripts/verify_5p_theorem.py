@@ -594,7 +594,7 @@ def verify_d55_exact_geometry(
         for k in range(d55):
             rem = [(k * ai) % d55 for ai in a_ord]
             rem_quot = exact_div(sum(rem), d55, f"sum(rem)/55 at m={m}, k={k}")
-            q_min = [max(0, math.ceil((m - rem[r]) / d55)) for r in range(5)]
+            q_min = [max(0, (m - rem[r] + d55 - 1) // d55) for r in range(5)]
             budget = m - rem_quot - sum(q_min)
             if budget < 0:
                 continue
@@ -929,7 +929,7 @@ def main() -> int:
         "------+------+-----+----------+---------+-----------+------------+------------+--------+--------------------------------"
     )
     lines.append(
-        f"  [EXACT INT] Standard generator parity check across 21 primes: {total_gstd_checked}/{total_gstd_checked} generators satisfy w_{{5p,1}}(g) ≡ 0 (mod 2) [OK]"
+        f"  [EXACT INT] Standard generator parity check across 21 primes: {total_gstd_checked}/{total_gstd_checked} generator instances (counted with cyclic repetitions) satisfy w_{{5p,1}}(g) ≡ 0 (mod 2) [OK]"
     )
     lines.append("")
 
@@ -945,7 +945,7 @@ def main() -> int:
         "========================================================================================",
         "  [EXACT INTEGER CHECK] Claim A (|eta|=p-1, %5p==0, Parry-Shioda, 21/21 primes) : PASSED",
         "  [EXACT INTEGER CHECK] Claim B (mset_orb=8 vs ord_orb=4(p-1), 21/21 primes)    : PASSED",
-        f"  [EXACT INTEGER CHECK] Claim C (Rank-1, w(eta)=1, {total_gstd_checked} G_std gens even, 21/21) : PASSED",
+        f"  [EXACT INTEGER CHECK] Claim C (Rank-1, w(eta)=1, {total_gstd_checked} generator instances (counted with cyclic repetitions) even, 21/21) : PASSED",
         f"  [EXACT INTEGER CHECK] Claim D (Join, chi_{{-5p}} descent, dq=h/4, 21/21 primes) : PASSED (h=4: {h4_primes})",
         "  [EXACT INTEGER CHECK] Claim F (sum x*chi == 8S(1)-4C == -5p*h, 21/21 primes)  : PASSED",
         "  [EXACT INTEGER CHECK] d=55 Discrete Character, Z_1 Orbit & Reid-Tai (m=1..10) : PASSED",
@@ -956,7 +956,7 @@ def main() -> int:
     ])
 
     report = "\n".join(lines) + "\n"
-    CERT_PATH.write_text(report, encoding="utf-8")
+    CERT_PATH.write_text(report, encoding="utf-8", newline="\n")
     print(report)
     print(f"[Execution Mode Check: __debug__={__debug__}, Certificate Updated: {CERT_PATH.relative_to(REPO_ROOT)}]")
     return 0

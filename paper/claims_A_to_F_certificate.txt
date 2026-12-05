@@ -53,7 +53,7 @@ PART I — [EXACT INTEGER CHECK] PURE INTEGER & RATIONAL ARITHMETIC VERIFICATION
   971 | 4855 | 970 |    8     |  3880   |    485    | 11161/11161 | 240 245  5 |   20   |   -97100 ==   -97100 ==   -97100 [OK]
   991 | 4955 | 990 |    8     |  3960   |    495    | 11391/11391 | 244 251  7 |   28   |  -138740 ==  -138740 ==  -138740 [OK]
 ------+------+-----+----------+---------+-----------+------------+------------+--------+--------------------------------
-  [EXACT INT] Standard generator parity check across 21 primes: 105811/105811 generators satisfy w_{5p,1}(g) ≡ 0 (mod 2) [OK]
+  [EXACT INT] Standard generator parity check across 21 primes: 105811/105811 generator instances (counted with cyclic repetitions) satisfy w_{5p,1}(g) ≡ 0 (mod 2) [OK]
 
 ----------------------------------------------------------------------------------------
 1B. [EXACT INTEGER CHECK] d = 55 DISCRETE CHARACTER, ORBIT, & REID-TAI WEIGHT CHECKS
@@ -85,7 +85,7 @@ SUMMARY OF FINITE-RANGE VERIFICATION (p < 1000, 21 PRIMES & d = 55)
 ========================================================================================
   [EXACT INTEGER CHECK] Claim A (|eta|=p-1, %5p==0, Parry-Shioda, 21/21 primes) : PASSED
   [EXACT INTEGER CHECK] Claim B (mset_orb=8 vs ord_orb=4(p-1), 21/21 primes)    : PASSED
-  [EXACT INTEGER CHECK] Claim C (Rank-1, w(eta)=1, 105811 G_std gens even, 21/21) : PASSED
+  [EXACT INTEGER CHECK] Claim C (Rank-1, w(eta)=1, 105811 generator instances (counted with cyclic repetitions) even, 21/21) : PASSED
   [EXACT INTEGER CHECK] Claim D (Join, chi_{-5p} descent, dq=h/4, 21/21 primes) : PASSED (h=4: [11, 31, 71, 191, 311])
   [EXACT INTEGER CHECK] Claim F (sum x*chi == 8S(1)-4C == -5p*h, 21/21 primes)  : PASSED
   [EXACT INTEGER CHECK] d=55 Discrete Character, Z_1 Orbit & Reid-Tai (m=1..10) : PASSED
