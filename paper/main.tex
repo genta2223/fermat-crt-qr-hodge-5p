@@ -2,10 +2,15 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{microtype}
 \usepackage{hyperref}
+\usepackage{xurl}
 
 \hypersetup{
   colorlinks=true,
@@ -13,6 +18,10 @@
   citecolor=blue,
   urlcolor=blue
 }
+
+\pagestyle{plain}
+\newcommand{\code}{\nolinkurl}
+\newsavebox{\tablebox}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -42,7 +51,7 @@
   Explicit CRT--QR Fermat Hodge Characters, Primitive Parity Obstructions,
   and Class-Number Formulas}
 
-\author{Genta}
+\author[]{Genta Sakaguchi}
 \address{Independent Researcher}
 \date{\today}
 \subjclass[2020]{Primary 14C30, 11R29; Secondary 11T24, 14J70}
@@ -188,11 +197,10 @@ Define $w_k \colon R_d \to \F_2$ by $w_k(v) := \sum_{a \in E_k(d)} v_a \bmod 2$.
 \begin{theorem}[Nonnegative minimal lengths at $k = 4$; \S\ref{sec:lengths}]
 \label{thm:B}
 Let $B_d^+ := B_d \cap \Z_{\ge 0}^{d-1}$, and define
-\[
-  L_w^{\mathrm{any}}(d) := \min\bigl\{\lambda(v) : v \in B_d^+,\ w_k(v) = 1\bigr\},
-  \qquad
-  L_w^{\mathrm{even}}(d) := \min\bigl\{\lambda(v) : v \in B_d^+ \cap B_d^{\mathrm{even}},\ w_k(v) = 1\bigr\},
-\]
+\begin{align*}
+  L_w^{\mathrm{any}}(d) &:= \min\bigl\{\lambda(v) : v \in B_d^+,\ w_k(v) = 1\bigr\}, \\
+  L_w^{\mathrm{even}}(d) &:= \min\bigl\{\lambda(v) : v \in B_d^+ \cap B_d^{\mathrm{even}},\ w_k(v) = 1\bigr\},
+\end{align*}
 where $\lambda(v) = \sum_{a=1}^{d-1} v_a$. Whenever $L_w^{\mathrm{any}}(d)$ is
 finite,
 \[
@@ -314,11 +322,11 @@ our lattice $\Gstd(d)$.
 
 \paragraph{Lengths of Hodge characters.}
 Miranda--Movasati--Rufino--Villaflor \cite{MMRV2026} (citing version~v2,
-\texttt{arXiv:2609.27301v2}) define signed $L^1$ coset lengths
+\code{arXiv:2609.27301v2}) define signed $L^1$ coset lengths
 $\ell_{2,d}(\xi_q)$ for fixed gap classes and compute upper bounds via integer
 linear programming restricted to $\{-1,0,1\}^k$ \cite[\S4.4]{MMRV2026},
 together with the whole-set minimum
-$f_0(d) = \min\{\ell_{2,d}(\alpha) : \alpha \in B_d \setminus (D_d + S_d)\}$
+$f_0(d) = \min\{\ell_{2,d}(\alpha) :\allowbreak \alpha \in B_d \setminus (D_d + S_d)\}$
 \cite[Remark~4.14]{MMRV2026} and the general lower bound
 $\ell_{2,d}(\alpha) \ge$ smallest prime divisor of $d$
 \cite[Prop.~4.4]{MMRV2026}. As shown in Proposition~\ref{prop:comp_sym}(i),
@@ -401,12 +409,11 @@ Let $d \ge 2$.
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item The \emph{formal Hodge lattice} $B_d \subset R_d$ and its
   \emph{even-length sublattice} $B_d^{\mathrm{even}} \subset B_d$ are defined by
-  \[
-    B_d := \Bigl\{v \in R_d : \sum_{a=1}^{d-1} \bigl(2\ang{ua}{d} - d\bigr) v_a = 0
-    \ \text{for all } u \in U_d\Bigr\},
-    \qquad
-    B_d^{\mathrm{even}} := \bigl\{v \in B_d : \lambda(v) \equiv 0 \pmod 2\bigr\}.
-  \]
+  \begin{align*}
+    B_d &:= \Bigl\{v \in R_d : \sum_{a=1}^{d-1} \bigl(2\ang{ua}{d} - d\bigr) v_a = 0
+    \ \text{for all } u \in U_d\Bigr\}, \\
+    B_d^{\mathrm{even}} &:= \bigl\{v \in B_d : \lambda(v) \equiv 0 \pmod 2\bigr\}.
+  \end{align*}
   In particular, $B_2 = R_2 = \Z e_1$ and $B_2^{\mathrm{even}} = 2\Z e_1$.
   \item The \emph{complementary-pair lattice} is
   $D_d := \langle \delta_a : 1 \le a \le d-1 \rangle$, where
@@ -502,6 +509,7 @@ quotients for every minimal modulus $d$.
 \caption{Formal Hodge lattice conventions for even $d$ ($4 \mid d$).}
 \label{tab:conventions}
 \footnotesize
+\begin{lrbox}{\tablebox}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Feature & Aoki \cite{Aoki2002} & MMRV \cite{MMRV2026} & Present paper \\
@@ -512,6 +520,12 @@ $r = 2$ ($2x \not\equiv 0$) & $\sigma_{2,x} = \gamma_{2,x} + e_{d/2}$ & $s_{2,x}
 $x \equiv \frac{d}{2r}$ (incl.\ $r=2$) & in eq.~(9) (excl.\ in $\Grest$) & via $G_d$-closure & included (lies in $D_d$ for $r$ odd) \\
 \bottomrule
 \end{tabular}
+\end{lrbox}%
+\ifdim\wd\tablebox>\textwidth
+  \resizebox{\textwidth}{!}{\usebox{\tablebox}}%
+\else
+  \usebox{\tablebox}%
+\fi
 \end{table}
 
 \begin{lemma}[Agreement of standard-lattice conventions]
@@ -730,7 +744,7 @@ $L^1$ norm coincides with its length $\lambda(v) = \sum_{a=1}^{d-1} v_a$.
 We distinguish four related length invariants:
 \begin{align*}
   L_{\mathrm{class}}(c) &:= \min\bigl\{\lambda(v) : v \in B_d^+,\ [v] = c\bigr\}
-  &&\text{(for a fixed class } c \in B_d / \Gstd(d)\text{)}, \\
+  \quad (\text{for a fixed class } c \in B_d / \Gstd(d)), \\
   L_{\mathrm{atom}}(d) &:= \min\bigl\{\lambda(v) : v \in B_d^+,\ [v] \neq 0 \text{ in } B_d/(\Gstd(d)+\Old_d)\bigr\}, \\
   L_w^{\mathrm{any}}(d) &:= \min\bigl\{\lambda(v) : v \in B_d^+,\ w_k(v) = 1\bigr\}, \\
   L_w^{\mathrm{even}}(d) &:= \min\bigl\{\lambda(v) : v \in B_d^+ \cap B_d^{\mathrm{even}},\ w_k(v) = 1\bigr\}.
@@ -823,6 +837,7 @@ component modulo $\Old_d$) and the explicit separation of length parity.
 \caption{Comparison of length invariants on formal Fermat Hodge lattices.}
 \label{tab:length_compare}
 \footnotesize
+\begin{lrbox}{\tablebox}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Feature & $\ell_{2,d}(\xi_d)$ \cite{MMRV2026} & $f_0(d)$ \cite[Rem.~4.14]{MMRV2026} & $L_w^{\mathrm{any/even}}(d)$ (this paper) \\
@@ -833,6 +848,12 @@ Parity & Not separated & Not separated & Separated ($L_w^{\mathrm{any}}$ vs.\ $L
 At $k = 4$ & Fixed full-gap class $\xi_d$ & Includes old classes & Optimizes over $\Old_d$ shifts \\
 \bottomrule
 \end{tabular}
+\end{lrbox}%
+\ifdim\wd\tablebox>\textwidth
+  \resizebox{\textwidth}{!}{\usebox{\tablebox}}%
+\else
+  \usebox{\tablebox}%
+\fi
 \end{table}
 
 \subsection{Integer linear programming formulation and $k = 2$ survey}
@@ -854,7 +875,8 @@ $2\ang{(d-u)a}{d} - d = -(2\ang{ua}{d} - d)$. For $L_w^{\mathrm{even}}(d)$,
 one adjoins $\sum_{a=1}^{d-1} v_a - 2s = 0$ ($s \in \Z_{\ge 0}$).
 
 As a baseline check at $k = 2$, we solved \eqref{eq:milp} with HiGHS across
-$13$ minimal moduli $d \in \{12, 15, 20, 21, 28, 33, 35, 39, 44, 51, 52, 55, 65\}$.
+$13$ minimal moduli
+$d \in \{12,\allowbreak 15,\allowbreak 20,\allowbreak 21,\allowbreak 28,\allowbreak 33,\allowbreak 35,\allowbreak 39,\allowbreak 44,\allowbreak 51,\allowbreak 52,\allowbreak 55,\allowbreak 65\}$.
 In every case, the solver-reported optimum for $L_w^{\mathrm{any}}(d)$ agrees
 with the upper bound for $\ell_{2,d}(\xi_d)$ recorded in
 \cite[Table~1]{MMRV2026}, all $26$ extracted witnesses (both `any` and `even`)
@@ -870,6 +892,7 @@ multiplicity-free length witnesses and solver-reported optima matching
 \cite[Table~1]{MMRV2026}.}
 \label{tab:k2_survey}
 \footnotesize
+\begin{lrbox}{\tablebox}
 \begin{tabular}{@{}rcccc|rcccc@{}}
 \toprule
 $d$ & Factors & MMRV ub & $L_w^{\mathrm{any}}$ & $L_w^{\mathrm{even}}$ &
@@ -884,6 +907,12 @@ $d$ & Factors & MMRV ub & $L_w^{\mathrm{any}}$ & $L_w^{\mathrm{even}}$ \\
 35 & $5 \cdot 7$  & 8 & 8 & 8 &    &              &    &    &    \\
 \bottomrule
 \end{tabular}
+\end{lrbox}%
+\ifdim\wd\tablebox>\textwidth
+  \resizebox{\textwidth}{!}{\usebox{\tablebox}}%
+\else
+  \usebox{\tablebox}%
+\fi
 \end{table}
 
 \subsection{Selected $k = 4$ minimal moduli and Proof of Theorem~\ref{thm:B}}
@@ -907,6 +936,7 @@ Remark~\ref{rem:d420_infeas} for the dual-solver infeasibility report at
 $d = 420$.}
 \label{tab:k4_witnesses}
 \footnotesize
+\begin{lrbox}{\tablebox}
 \begin{tabular}{@{}rlrrrrl@{}}
 \toprule
 $d$ & Factors & $L_w^{\mathrm{any}}$ ub & $L_w^{\mathrm{even}}$ ub & Distinct (even) & $|U_d|$ & Lower-bound status \\
@@ -918,6 +948,12 @@ $d$ & Factors & $L_w^{\mathrm{any}}$ ub & $L_w^{\mathrm{even}}$ ub & Distinct (e
 1155 & $3 \cdot 5 \cdot 7 \cdot 11$ & 146 & 146 & 133 (repeats) & 480 & Unproven \\
 \bottomrule
 \end{tabular}
+\end{lrbox}%
+\ifdim\wd\tablebox>\textwidth
+  \resizebox{\textwidth}{!}{\usebox{\tablebox}}%
+\else
+  \usebox{\tablebox}%
+\fi
 \end{table}
 
 We display the two sharpest $k = 4$ witnesses explicitly. At $d = 420$, the
@@ -934,10 +970,10 @@ the Fermat fourteenfold $X_{420}^{14}$.
 
 At $d = 924 = 4 \cdot 3 \cdot 7 \cdot 11$, complement reduction of a length-$19$
 MILP solution yields the multiplicity-free odd-length witness of length $17$:
-\[
-  \eta_{924}^{(17)} =
-  \{43, 47, 59, 231, 251, 311, 335, 383, 467, 551, 587, 647, 719, 731, 815, 838, 839\},
-\]
+\begin{align*}
+  \eta_{924}^{(17)} = \{&43, 47, 59, 231, 251, 311, 335, 383, 467, \\
+                        &551, 587, 647, 719, 731, 815, 838, 839\},
+\end{align*}
 which satisfies $\sum_{a} \ang{ua}{924} = 7854 = 924 \cdot 17 / 2$ for all
 $240$ units $u \in U_{924}$ and meets $E_4(924)$ in the single element $43$
 (since $43 \equiv -1 \pmod 4$, $43 \equiv 1 \pmod 3$, $43 \equiv 1 \pmod 7$,
@@ -955,15 +991,15 @@ symmetry-reduced feasibility model of \eqref{eq:milp} at $d = 420$ with the
 length cap $\sum_{a=1}^{419} v_a \le 14$ and lossless variable bounds
 $0 \le v_a \le 14$ ($1 \le v_1 \le 14$, $0 \le t \le 7$; $420$ integer
 variables and $50$ linear constraints), and exported it in standard CPLEX
-format (\texttt{d420\_L\_le\_14\_infeas.lp}, SHA-256 prefix
-\texttt{03cb2b23d17dfa7b}). Two independent branch-and-cut MILP solvers report
+format (\code{d420_L_le_14_infeas.lp}, SHA-256 prefix
+\code{03cb2b23d17dfa7b}). Two independent branch-and-cut MILP solvers report
 infeasibility of this mathematical model: HiGHS reports \texttt{infeasible} in
 $29.82\,\mathrm{s}$ (and $42.37\,\mathrm{s}$ with the even-length constraint),
-and SCIP~10.0 (\texttt{pyscipopt}~6.3.0) reads the exported \texttt{.lp} file
+and SCIP~10.0 (\code{pyscipopt}~6.3.0) reads the exported \texttt{.lp} file
 directly and reports \texttt{infeasible} in $15.68\,\mathrm{s}$ ($268$ nodes,
 $15{,}866$ LP iterations). Relaxing the cap to $\le 15$ in SCIP~10.0 produces
 a distinct multiplicity-free length-$15$ witness
-$\{1,17,28,141,172,183,191,232,257,267,269,323,324,329,416\}$ in
+$\{1,\allowbreak 17,\allowbreak 28,\allowbreak 141,\allowbreak 172,\allowbreak 183,\allowbreak 191,\allowbreak 232,\allowbreak 257,\allowbreak 267,\allowbreak 269,\allowbreak 323,\allowbreak 324,\allowbreak 329,\allowbreak 416\}$ in
 $13.68\,\mathrm{s}$ ($228$ nodes), independently verified over all $96$ units.
 Because neither solver outputs an exact rational Farkas/VIPR proof certificate,
 we state $L_w^{\mathrm{any}}(420) \le 15$ as a certified bound and $L \le 14$
@@ -974,7 +1010,7 @@ infeasibility as a dual-solver report.
 The rounding identity is Proposition~\ref{prop:rounding}. The seven upper
 bounds follow from the explicit complement-free witnesses in
 Table~\ref{tab:k4_witnesses}, verified over all units $u \in U_d$ by exact
-integer arithmetic in \texttt{scripts/verify\_frontier\_witnesses.py}. The
+integer arithmetic in \code{scripts/verify_frontier_witnesses.py}. The
 dual-solver infeasibility report for $d = 420$, $L \le 14$ is documented in
 Remark~\ref{rem:d420_infeas}.
 \end{proof}
@@ -1011,13 +1047,12 @@ $-1 \notin H_q$ and $-1 \notin g_q H_q$. Set
 \]
 Under the CRT isomorphism $U_{qp} \cong \F_q^\times \times \F_p^\times$, define
 the multiplicity-free constituent slices
-\[
+\begin{gather*}
   \alpha_0 := \sum_{\substack{1 \le a < d \\ a \bmod q \in H_q,\ a \bmod p \in \QR_p}} e_a,
   \qquad
-  \alpha_1 := \sum_{\substack{1 \le a < d \\ a \bmod q \in g_q H_q,\ a \bmod p \in \QR_p}} e_a,
-  \qquad
+  \alpha_1 := \sum_{\substack{1 \le a < d \\ a \bmod q \in g_q H_q,\ a \bmod p \in \QR_p}} e_a, \\[2pt]
   \eta_{q,p} := \alpha_0 + \alpha_1 \in R_d.
-\]
+\end{gather*}
 Each slice has cardinality $m := |\alpha_0| = |\alpha_1| = \frac{q-1}{4} \cdot \frac{p-1}{2}$
 (which is always odd since $q \equiv 5 \pmod 8$ and $p \equiv 3 \pmod 4$), so
 $\eta_{q,p}$ has even length $L := 2m = (q-1)(p-1)/4$.
@@ -1245,8 +1280,8 @@ $g_q = 2$ ($H_{13} = \{1, 3, 9\}$, $A_{13} = \{1, 2, 3, 5, 6, 9\}$):
   which lies within $7.07 \times 10^{-14}$ of $-1 \in \{\pm 1\}$.
 \end{itemize}
 All $33$ distinct pairs $(q,p)$ with $q \in \{5, 13, 29, 37, 53, 61\}$ in
-\texttt{frontier\_qp\_doubly\_infinite\_scan.json} are independently verified
-by exact integer arithmetic in \texttt{scripts/verify\_qp\_family.py}.
+\code{frontier_qp_doubly_infinite_scan.json} are independently verified
+by exact integer arithmetic in \code{scripts/verify_qp_family.py}.
 
 \subsection{The even-level $d = 4p$ comparison family}
 
@@ -1293,27 +1328,26 @@ even.
 
 We extend the character-sum method to $k = 4$. Let $(q, p_1, p_2, p_3)$ be
 four distinct primes satisfying
-\begin{equation}
+\begin{align}
 \label{eq:4prime_hyp}
-  q \equiv 5 \pmod 8, \quad
-  p_j \equiv 3 \pmod 4, \quad
-  \Bigl(\frac{p_j}{p_i}\Bigr) = +1 \ (1 \le i < j \le 3), \quad
-  \Bigl(\frac{p_1}{q}\Bigr)_4 = +1,\ 
-  \Bigl(\frac{p_2}{q}\Bigr)_4 = -1,\ 
+  q &\equiv 5 \pmod 8, \qquad
+  p_j \equiv 3 \pmod 4 \ (1 \le j \le 3), \qquad
+  \Bigl(\frac{p_j}{p_i}\Bigr) = +1 \ (1 \le i < j \le 3), \notag \\
+  \Bigl(\frac{p_1}{q}\Bigr)_4 &= +1, \qquad
+  \Bigl(\frac{p_2}{q}\Bigr)_4 = -1, \qquad
   \Bigl(\frac{p_3}{q}\Bigr)_4 = +1,
-\end{equation}
+\end{align}
 and set $d := qp_1p_2p_3$. (Inductive application of Dirichlet's theorem on
 arithmetic progressions shows that infinitely many such quadruples exist.)
 Note that $(p_j/q) = +1$ for all $j$ and, by quadratic reciprocity,
 $(q/p_j) = +1$ while $(p_i/p_j) = -1$ for $i < j$. Define the
 multiplicity-free slices
-\[
+\begin{gather*}
   \alpha_0 := \sum_{\substack{1 \le a < d \\ a \bmod q \in H_q \\ a \bmod p_j \in \QR_{p_j}}} e_a,
   \qquad
-  \alpha_1 := \sum_{\substack{1 \le a < d \\ a \bmod q \in g_q H_q \\ a \bmod p_j \in \QR_{p_j}}} e_a,
-  \qquad
+  \alpha_1 := \sum_{\substack{1 \le a < d \\ a \bmod q \in g_q H_q \\ a \bmod p_j \in \QR_{p_j}}} e_a, \\[2pt]
   \eta := \alpha_0 + \alpha_1 \in R_d,
-\]
+\end{gather*}
 with odd slice cardinality
 $m := |\alpha_0| = |\alpha_1| = \frac{q-1}{4}\prod_{j=1}^{3} \frac{p_j-1}{2}$.
 
@@ -1346,8 +1380,11 @@ As in Lemma~\ref{lem:qp_orbit}(ii), $\supp(\eta) \cap E_4(d) = \{1\}$, giving
 $w_4(\eta) = 1$.
 
 (ii) Expanding
-$\mathbf{1}_{\alpha_0} = \frac{1}{32}\sum_{j=0}^{3}\sum_{e_1,e_2,e_3 \in \{0,1\}}
-\psi_4^j \chi_{p_1}^{e_1}\chi_{p_2}^{e_2}\chi_{p_3}^{e_3}$
+\[
+  \mathbf{1}_{\alpha_0}
+  = \frac{1}{32}\sum_{j=0}^{3}\sum_{e_1,e_2,e_3 \in \{0,1\}}
+    \psi_4^j \chi_{p_1}^{e_1}\chi_{p_2}^{e_2}\chi_{p_3}^{e_3}
+\]
 on $U_d$ produces $32$ characters $\theta$:
 \begin{itemize}
   \item $16$ characters are even ($\theta(-1) = +1$) and vanish in the centered sum.
@@ -1424,7 +1461,7 @@ positive-definite binary quadratic forms of discriminant $-1{,}880{,}395$ and
 direct evaluation of the Dirichlet character sum
 $-\sum_{x=1}^{d-1} x\,\chi_{-d}(x) = 661{,}899{,}040 = 352\,d$ give
 $h(-1{,}880{,}395) = 352 = 2^5 \cdot 11$ (independently verified in
-\texttt{scripts/verify\_4prime\_sharpness.py}). Since an abelian $2$-group of
+\code{scripts/verify_4prime_sharpness.py}). Since an abelian $2$-group of
 order $2^5$ with $2$-rank $r_2 = 3$ and $4$-rank $r_4 = 2$ has
 $\sum_{j \ge 1} r_{2^j} = 5 = r_2 + r_4$, it satisfies $r_8 = 0$ and is
 isomorphic to $\Z/4\Z \times \Z/4\Z \times \Z/2\Z$.
@@ -1460,7 +1497,7 @@ In the two smallest computed instances satisfying \eqref{eq:4prime_hyp},
   $h(-d) = 768 = 12 \cdot 64$, $h(-355) = 4$, $\operatorname{level}(\alpha_0) = 49$;
 \end{itemize}
 equation~\eqref{eq:4prime_descent} holds across all $32$ cosets (verified in
-\texttt{scripts/verify\_qp\_family.py}), and in both cases $64 \mid h(-d)$
+\code{scripts/verify_qp_family.py}), and in both cases $64 \mid h(-d)$
 ($r_8 \ge 1$), whereas $(5, 11, 179, 191)$ in Corollary~\ref{cor:4prime_sharp}
 realizes $r_8 = 0$. Characterizing the split between $r_8 = 0$ and
 $r_8 \ge 1$ within \eqref{eq:4prime_hyp} is posed as Problem~\ref{prob:redei}.
@@ -1493,7 +1530,7 @@ $r_8 \ge 1$ within the tournament family \eqref{eq:4prime_hyp}.
 Produce an exact rational proof certificate (e.g., an integer Farkas or VIPR
 branch-and-cut certificate, analogously to the $k = 2$ certificates reported
 in \cite{GCY2026}) establishing the infeasibility of the model
-\texttt{d420\_L\_le\_14\_infeas.lp}, thereby upgrading the dual-solver report
+\code{d420_L_le_14_infeas.lp}, thereby upgrading the dual-solver report
 of Remark~\ref{rem:d420_infeas} to certified equalities
 $L_w^{\mathrm{any}}(420) = 15$ and $L_w^{\mathrm{even}}(420) = 16$.
 \end{problem}
@@ -1544,11 +1581,11 @@ All data files, witness certificates, the CPLEX integer programming model, and
 the independent verification scripts supporting this paper are publicly
 archived in the repository
 \begin{center}
-  \texttt{https://github.com/genta2223/fermat-crt-qr-hodge-5p}
+  \code{https://github.com/genta2223/fermat-crt-qr-hodge-5p}
 \end{center}
-(verification scripts stabilized at commit \texttt{a9bae11}; SCIP~10.0
-cross-check archived at commit \texttt{1d40d1c}). All data directories are
-protected by SHA-256 manifests (\texttt{CHECKSUMS.sha256}).
+(verification scripts stabilized at commit \code{a9bae11}; SCIP~10.0
+cross-check archived at commit \code{1d40d1c}). All data directories are
+protected by SHA-256 manifests (\code{CHECKSUMS.sha256}).
 
 \subsection{Independent standard-library Python verifiers}
 
@@ -1559,10 +1596,10 @@ statements, tested under both \texttt{python} and \texttt{python -O} with
 exit code~$0$):
 
 \begin{enumerate}[label=\textup{(\arabic*)}]
-  \item \texttt{scripts/verify\_qp\_family.py}:
+  \item \code{scripts/verify_qp_family.py}:
   \begin{itemize}
     \item Independently reconstructs $\eta_{q,p}$ for all $33$ distinct pairs
-    $(q,p)$ in \texttt{frontier\_qp\_doubly\_infinite\_scan.json}
+    $(q,p)$ in \code{frontier_qp_doubly_infinite_scan.json}
     ($q \in \{5, 13, 29, 37, 53, 61\}$, $d \le 12{,}139$), verifying
     multiplicity-freeness, the exact integer Hodge equation across all
     $\varphi(qp)$ units, multiset orbit length~$8$, trivial ordered stabilizer,
@@ -1573,28 +1610,28 @@ exit code~$0$):
     $8 q_{u^-}(\alpha_0) = 4m + h(-qp)$.
     \item Independently verifies both four-prime tournament instances
     $(5,11,59,71)$ and $(5,31,59,71)$ in
-    \texttt{frontier\_4prime\_crt\_qr\_family.json} across all $32$ cosets,
+    \code{frontier_4prime_crt_qr_family.json} across all $32$ cosets,
     checking the exact signed descent identity \eqref{eq:4prime_descent},
     $w_4(\eta) = 1$, and $32 \mid h(-d)$ (in fact $64 \mid h(-d)$ in both
     instances).
   \end{itemize}
-  \item \texttt{scripts/verify\_frontier\_witnesses.py}:
+  \item \code{scripts/verify_frontier_witnesses.py}:
   \begin{itemize}
     \item Verifies all $26$ multiplicity-free length witnesses ($13$ minimal
     moduli with $k = 2$, both \texttt{any} and \texttt{even}) in
-    \texttt{frontier\_pillar3\_Lmin\_survey\_and\_d420\_cert.json} across all
+    \code{frontier_pillar3_Lmin_survey_and_d420_cert.json} across all
     $\varphi(d)$ units, together with $w_2(\eta) = 1$ and $w_2(\Gstd(d)) = 0$
     (keeping $2e_{d/2} \in D_d$ and the singleton check $w_k(e_{d/2}) = 0$
     explicitly separated).
     \item Verifies all $7$ complement-free $k = 4$ witnesses across $5$
-    selected minimal moduli in \texttt{frontier\_clean\_witnesses\_cert.json}
-    (\texttt{d420\_odd}, \texttt{d420\_even}, \texttt{d660\_even},
-    \texttt{d780\_even}, \texttt{d924\_odd}, \texttt{d924\_even},
-    \texttt{d1155\_even}) across all $\varphi(d)$ units, confirming zero
+    selected minimal moduli in \code{frontier_clean_witnesses_cert.json}
+    (\code{d420_odd}, \code{d420_even}, \code{d660_even},
+    \code{d780_even}, \code{d924_odd}, \code{d924_even},
+    \code{d1155_even}) across all $\varphi(d)$ units, confirming zero
     complementary pairs and $w_4(\eta) = 1$ (giving $18$ minimal moduli in
     total with independently verified integer witnesses).
   \end{itemize}
-  \item \texttt{scripts/verify\_4prime\_sharpness.py}:
+  \item \code{scripts/verify_4prime_sharpness.py}:
   \begin{itemize}
     \item Independently verifies Corollary~\ref{cor:4prime_sharp} at
     $(q, p_1, p_2, p_3) = (5, 11, 179, 191)$ ($d = 1{,}880{,}395$,
@@ -1620,10 +1657,10 @@ We maintain a strict separation between four evidence levels:
   \item \emph{Floating-point numerical check}: the two $q = 13$ normalized
   Jacobi-sum checks in \S\ref{sec:families} are recorded at full IEEE-754
   double precision with explicit primitive roots ($g_q = 2$, $g_\ell = 3$) and
-  character conventions in \texttt{frontier\_clean\_witnesses\_cert.json}; the
+  character conventions in \code{frontier_clean_witnesses_cert.json}; the
   containing root-of-unity groups themselves are proved theoretically in
   Theorem~\ref{thm:C}(iii).
-  \item \emph{Exploratory $2$-adic computation}: \texttt{frontier\_pillar2\_2adic\_wk\_check.json}
+  \item \emph{Exploratory $2$-adic computation}: \code{frontier_pillar2_2adic_wk_check.json}
   records an exploratory Smith normal form calculation modulo $2^{28}$ on $15$
   minimal moduli ($k \in \{2,4\}$) indicating $2$-adic denominator $2^0$ on
   the non-unit correction of $\xi_{d,1}$; Theorem~\ref{thm:A}(iii) does not
@@ -1633,8 +1670,8 @@ We maintain a strict separation between four evidence levels:
   independent branch-and-cut MILP solvers report infeasibility of the complete
   symmetry-reduced model (HiGHS on the identical mathematical formulation, and
   SCIP~10.0 directly on the exported CPLEX file
-  \texttt{experiments/frontier/d420\_L\_le\_14\_infeas.lp}, SHA-256 prefix
-  \texttt{03cb2b23d17dfa7b}), without a Farkas-type proof certificate.
+  \code{experiments/frontier/d420_L_le_14_infeas.lp}, SHA-256 prefix
+  \code{03cb2b23d17dfa7b}), without a Farkas-type proof certificate.
 \end{itemize}
 
 \begin{table}[ht]
@@ -1642,20 +1679,29 @@ We maintain a strict separation between four evidence levels:
 \caption{Summary of primary verification artifacts in \texttt{experiments/frontier/}.}
 \label{tab:artifacts}
 \footnotesize
+\begin{lrbox}{\tablebox}
 \begin{tabular}{@{}ll@{}}
 \toprule
 File & Role \\
 \midrule
-\texttt{frontier\_qp\_doubly\_infinite\_scan.json} & $33$ $(q,p)$ pairs ($q \in \{5,13,29,37,53,61\}$) \\
-\texttt{frontier\_4prime\_crt\_qr\_family.json} & $4$-prime instances ($(5,11,59,71)$, $(5,31,59,71)$) \\
-\texttt{frontier\_pillar2\_2adic\_wk\_check.json} & Exploratory $2$-adic SNF ($\bmod 2^{28}$, $15$ moduli) \\
-\texttt{frontier\_pillar3\_Lmin\_survey\_and\_d420\_cert.json} & $k = 2$ survey ($26$ witnesses) and HiGHS $d = 420$ \\
-\texttt{frontier\_clean\_witnesses\_cert.json} & $7$ complement-free $k = 4$ witnesses, $q = 13$ Claim~E \\
-\texttt{d420\_L\_le\_14\_infeas.lp} & Complete $420$-var., $50$-constr.\ CPLEX model ($L \le 14$) \\
-\texttt{frontier\_d420\_scip\_crosscheck.json} & Independent SCIP~10.0 check on the exported \texttt{.lp} \\
+\code{frontier_qp_doubly_infinite_scan.json} & $33$ $(q,p)$ pairs ($q \in \{5,13,29,37,53,61\}$) \\
+\code{frontier_4prime_crt_qr_family.json} & $4$-prime instances ($(5,11,59,71)$, $(5,31,59,71)$) \\
+\code{frontier_pillar2_2adic_wk_check.json} & Exploratory $2$-adic SNF ($\bmod 2^{28}$, $15$ moduli) \\
+\code{frontier_pillar3_Lmin_survey_and_d420_cert.json} & $k = 2$ survey ($26$ witnesses) and HiGHS $d = 420$ \\
+\code{frontier_clean_witnesses_cert.json} & $7$ complement-free $k = 4$ witnesses, $q = 13$ Claim~E \\
+\code{d420_L_le_14_infeas.lp} & Complete $420$-var., $50$-constr.\ CPLEX model ($L \le 14$) \\
+\code{frontier_d420_scip_crosscheck.json} & Independent SCIP~10.0 check on the exported \texttt{.lp} \\
 \bottomrule
 \end{tabular}
+\end{lrbox}%
+\ifdim\wd\tablebox>\textwidth
+  \resizebox{\textwidth}{!}{\usebox{\tablebox}}%
+\else
+  \usebox{\tablebox}%
+\fi
 \end{table}
+
+\FloatBarrier
 
 % =====================================================================
 \begin{thebibliography}{99}
@@ -1689,7 +1735,7 @@ Houston J.\ Math.\ \textbf{7} (1981), no.~4, 497--505.
 \bibitem{Palomar2026}
 J.~Cruz Cabrera,
 \emph{Two exceptional Hodge classes of Fermat varieties have length exactly seven (degrees 44 and 52)},
-Palomar registry \texttt{PALOMAR-2026-11-24-000020} (2026).
+Palomar registry \code{PALOMAR-2026-11-24-000020} (2026).
 
 \bibitem{Das2000}
 P.~Das,
@@ -1739,7 +1785,7 @@ Invent.\ Math.\ \textbf{62} (1980), 181--234.
 \bibitem{GCY2026}
 Sonny,
 \emph{Certified unrestricted-integer length lower bounds within linear-plus-standard relations for Fermat sixfold Hodge characters $\xi_{44}, \xi_{51}, \xi_{52}, \xi_{68}$},
-online report \texttt{gocheckyourself.org/t/0085}, doi:10.5281/zenodo.24663693 (2026).
+online report \code{gocheckyourself.org/t/0085}, doi:10.5281/zenodo.24663693 (2026).
 
 \bibitem{Stevenhagen2022}
 P.~Stevenhagen,
