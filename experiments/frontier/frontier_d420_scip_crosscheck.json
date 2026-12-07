@@ -1,0 +1,44 @@
+{
+  "reference_lp_sha256": "03cb2b23d17dfa7bd82c56ad078983dc29698bbfbcbe36828aad2ea3f3280cde",
+  "L_le_14": {
+    "d": 420,
+    "max_L": 14,
+    "solver": "SCIP 10.0",
+    "pyscipopt_version": "6.3.0",
+    "status": "infeasible",
+    "infeasible": true,
+    "nodes": 268,
+    "lp_iterations": 15866,
+    "solving_time_s": 15.677,
+    "wall_time_s": 15.678
+  },
+  "L_le_15": {
+    "d": 420,
+    "max_L": 15,
+    "solver": "SCIP 10.0",
+    "status": "optimal",
+    "nodes": 228,
+    "lp_iterations": 11927,
+    "solving_time_s": 13.682,
+    "wall_time_s": 13.684,
+    "L": 15,
+    "exact_verified": true,
+    "exponents": [
+      1,
+      17,
+      28,
+      141,
+      172,
+      183,
+      191,
+      232,
+      257,
+      267,
+      269,
+      323,
+      324,
+      329,
+      416
+    ]
+  }
+}
