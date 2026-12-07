@@ -2,6 +2,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
@@ -20,6 +21,7 @@
 }
 
 \pagestyle{plain}
+\setlength{\emergencystretch}{1.5em}
 \newcommand{\code}{\nolinkurl}
 \newsavebox{\tablebox}
 
@@ -174,7 +176,7 @@ Define $w_k \colon R_d \to \F_2$ by $w_k(v) := \sum_{a \in E_k(d)} v_a \bmod 2$.
   \]
   and the inclusion $B_d^{\mathrm{even}} \hookrightarrow B_d$ induces a
   canonical isomorphism
-  $B_d^{\mathrm{even}} / \GAoki(d) \xrightarrow{\sim} B_d / \Gstd(d)$.
+  $B_d^{\mathrm{even}} /\allowbreak \GAoki(d) \xrightarrow{\sim}\allowbreak B_d /\allowbreak \Gstd(d)$.
   \item Unconditionally for every even $k \ge 2$, $w_k(\Gstd(d)) = 0$ and
   $w_k(\Old_d) = 0$.
   \item Whenever $B_d$ contains an integral element $v$ with $w_k(v) = 1$---in
@@ -637,12 +639,12 @@ $w_k(\delta_a) = 0$.
 
 \emph{Odd-prime distribution generators $S_r$.}
 Let $r \mid d$ be an odd prime and consider
-$\gamma_{r,x} = \sum_{j=0}^{r-1} e_{x + j(d/r)} + e_{-rx}$ with
+$\gamma_{r,x} =\allowbreak \sum_{j=0}^{r-1} e_{x + j(d/r)} +\allowbreak e_{-rx}$ with
 $rx \not\equiv 0 \pmod d$. The final residue $-rx$ is divisible by $r$ and
-therefore is not in $E_k(d) \subset U_d$. As $j$ runs through $0, \dots, r-1$,
+therefore is not in $E_k(d) \subset U_d$. As $j$ runs through $0,\allowbreak \dots,\allowbreak r-1$,
 the residue $x + j(d/r) \bmod r$ visits all $r$ classes in $\Z/r\Z$ once,
 while every other CRT component $m_i \ne r$ stays fixed at $x \bmod m_i$.
-Hence $\{x + j(d/r) : 0 \le j < r\}$ meets $E_k(d)$ in $2$ elements if
+Hence $\{x + j(d/r) :\allowbreak 0 \le j < r\}$ meets $E_k(d)$ in $2$ elements if
 $x \equiv \pm 1 \pmod{m_i}$ for all $m_i \ne r$, and in $0$ elements
 otherwise. Thus $w_k(\gamma_{r,x}) = 0$.
 
@@ -787,12 +789,12 @@ giving $L_w^{\mathrm{even}}(d) \le L_w^{\mathrm{any}}(d) + 1$.
 \label{prop:comp_sym}
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item Let $c \subset R_d$ be any coset of a sublattice $M \subset B_d$
-  containing $D_d$, and define $\ell(c) := \min\{\|v\|_1 : v \in c\}$ and
-  $L^+(c) := \min\{\lambda(v) : v \in c \cap \Z_{\ge 0}^{d-1}\}$. Then
+  containing $D_d$, and define $\ell(c) :=\allowbreak \min\{\|v\|_1 :\allowbreak v \in c\}$ and
+  $L^+(c) :=\allowbreak \min\{\lambda(v) :\allowbreak v \in c \cap \Z_{\ge 0}^{d-1}\}$. Then
   $L^+(c) = \ell(c)$.
   \item Every $v \in B_d^+$ with $w_k(v) = 1$ can be reduced without increasing
   length to a complement-free representative $v' \in B_d^+$ with $w_k(v') = 1$
-  (meaning $\min(v'_a, v'_{d-a}) = 0$ for $1 \le a < d/2$ and, when $d$ is
+  (meaning $\min(v'_a,\allowbreak v'_{d-a}) = 0$ for $1 \le a < d/2$ and, when $d$ is
   even, $v'_{d/2} \le 1$; moreover $v'_{d/2} = 0$ in the unconstrained
   minimum $L_w^{\mathrm{any}}(d)$).
   \item For every $v \in B_d^+$ with $w_k(v) = 1$, there exists $u \in E_k(d)$
@@ -1600,7 +1602,7 @@ exit code~$0$):
   \begin{itemize}
     \item Independently reconstructs $\eta_{q,p}$ for all $33$ distinct pairs
     $(q,p)$ in \code{frontier_qp_doubly_infinite_scan.json}
-    ($q \in \{5, 13, 29, 37, 53, 61\}$, $d \le 12{,}139$), verifying
+    ($q \in \{5,\allowbreak 13,\allowbreak 29,\allowbreak 37,\allowbreak 53,\allowbreak 61\}$, $d \le 12{,}139$), verifying
     multiplicity-freeness, the exact integer Hodge equation across all
     $\varphi(qp)$ units, multiset orbit length~$8$, trivial ordered stabilizer,
     $w_2(\eta_{q,p}) = 1$, vanishing of $w_2$ on all $262{,}991$ enumerated
@@ -1609,7 +1611,7 @@ exit code~$0$):
     integer identities $8 q_{u^+}(\alpha_0) = 4m - h(-qp)$ and
     $8 q_{u^-}(\alpha_0) = 4m + h(-qp)$.
     \item Independently verifies both four-prime tournament instances
-    $(5,11,59,71)$ and $(5,31,59,71)$ in
+    $(5,\allowbreak 11,\allowbreak 59,\allowbreak 71)$ and $(5,\allowbreak 31,\allowbreak 59,\allowbreak 71)$ in
     \code{frontier_4prime_crt_qr_family.json} across all $32$ cosets,
     checking the exact signed descent identity \eqref{eq:4prime_descent},
     $w_4(\eta) = 1$, and $32 \mid h(-d)$ (in fact $64 \mid h(-d)$ in both
