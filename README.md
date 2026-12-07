@@ -64,7 +64,7 @@ The directory `experiments/frontier/` archives standalone empirical and computat
 - **Doubly-Infinite $(q, p)$ CRT–QR Family & $d = 4p$ Atomic Scan (`frontier_qp_doubly_infinite_scan.json`, `frontier_d4p_atomic_scan.json`)**: For $(q, p)$ with $q \equiv 5 \pmod 8$, $p \equiv 3 \pmod 4$, and biquadratic symbol $(p/q)_4 = 1$: All 33 tested pairs satisfy the recorded Hodge, orbit, parity, and class-number identities. (Specifically, multiset orbit size $8$, parity $w = 1$, and odd $\Delta q = h(-qp)/4$; additionally, $d = 4p$ with $p \equiv 1 \pmod 8$ yields $12/12$ pairs with $2$-valued $\chi_{-4p}$ character dependence and $\Delta q = h(-4p)/2$.)
 - **Universal Distribution $\mathbb{F}_2$-Rank Scan (`frontier_omega4_universal_dist_scan.json`, $\omega(d) \in \{3, 4\}$, up to $d = 1155$)**: Observed $\dim_{\mathbb{F}_2}(T_d / 2T_d) = 2^{\omega(d)-1} - 1$ for $d \not\equiv 2 \pmod 4$ (giving $7$ at $d = 420, 840, 1155$) and $2^{\omega(d)-2}$ for $d \equiv 2 \pmod 4$ (giving $4$ at $d = 210, 330, 390, 630$), matching the Kubert–Sinnott 2-torsion rank pattern (coinciding with $\dim_{\mathbb{F}_2}(Q_d / 2Q_d)$ whenever $\delta_{\mathbb{Q}}(d) = 0$).
 - **Explicit 4-Prime Atomic ($w_4 = 1$) Nonnegative Hodge Character Extraction (`frontier_4prime_atomic_extraction.json`, `frontier_cheat_machine_4prime_min.json`, `frontier_cheat_machine_d1155_lns.json`)**: Explicit 4-prime atomic ($w_4 = 1$) nonnegative Hodge characters extracted at $d = 420$ (raw $L = 60$, compressed to multiplicity-free $L = 16$ via hybrid continuous-relaxation and MILP search) and $d = 1155$ (raw $L = 192$, compressed to $L = 146$ via CUDA affine projection + LNS MILP).
-- **Quadruple-Infinite 4-Prime CRT–QR Family (`frontier_4prime_crt_qr_family.json`)**: Quadruple-infinite 4-prime CRT–QR family $(q, p_1, p_2, p_3)$ under transitive tournament conditions: verified $(5, 11, 59, 71)$ ($d = 230{,}395, h(-d) = 64$) and $(5, 31, 59, 71)$ ($d = 649{,}295, h(-d) = 768$) across all 32 cosets, with $w_4 = 1$, 4-valued biquadratic descent, $32 \mid h(-d)$, and `total_hodge_level = h(-d)/16 + h(-qp_3)/4` yielding `5` and `49`.
+- **Quadruple-Infinite 4-Prime CRT–QR Family (`frontier_4prime_crt_qr_family.json`, `scripts/verify_4prime_sharpness.py`)**: Quadruple-infinite 4-prime CRT–QR family $(q, p_1, p_2, p_3)$ under transitive tournament conditions: verified $(5, 11, 59, 71)$ ($d = 230{,}395, h(-d) = 64$) and $(5, 31, 59, 71)$ ($d = 649{,}295, h(-d) = 768$) across all 32 cosets, with $w_4 = 1$, 4-valued biquadratic descent, $32 \mid h(-d)$, and `total_hodge_level = h(-d)/16 + h(-qp_3)/4` yielding `5` and `49`; moreover, $32 \mid h(-d)$ is sharp, as $(5, 11, 179, 191)$ ($d = 1{,}880{,}395$) has $h(-d) = 352 = 32 \cdot 11$ ($64 \nmid h(-d)$).
 - **Verification Patch — Claim E ($q = 13$) & Symmetry-Reduced Minimum Length at $d = 420$ (`frontier_verification_patch_claimE_d420.json`)**: Claim E numerical verification for $q = 13$: $(13, 3)$ ($\ell = 79$) gives $\widetilde{j} = \zeta_6^5 \in \mu_6$ (error $1.32 \times 10^{-14}$), and $(13, 79)$ ($\ell = 6163$) gives $\widetilde{j} = -1 \in \{\pm 1\}$ (error $3.60 \times 10^{-14}$). Global minimum ($L_{\min} = 16$) reported by HiGHS MILP under the symmetry-reduced formulation ($v_1 \ge 1$) for even-length nonnegative balanced characters detected by $w_4$; the length-16 witness itself is independently verified by exact integer arithmetic over all 96 units.
 - **Pillar 2 — 2-Adic Integrality & $w_k$ Check (`frontier_pillar2_2adic_wk_check.json`)**: Across all 15 tested minimal moduli — 10 at $k = 2$ ($d \in \{12, 15, 20, 21, 28, 33, 35, 39, 55, 65\}$) and 5 at $k = 4$ ($d \in \{420, 660, 780, 924, 1155\}$) — verifies $w_k(G_{\mathrm{std}}(d)) = 0$, $2^0$ 2-adic denominator requirement (`2adic_power_needed = 0` both with and without even-length parity) for the non-unit correction to the Aoki–MMRV primitive part $\xi_{d,1}$, and explicit even-length integral Hodge witnesses ($w_k = 1$) verified over all units.
 - **Pillar 3 — $L_{\min}(d)$ Survey & $d = 420$ Infeasibility Audit (`frontier_pillar3_Lmin_survey_and_d420_cert.json`)**: Across all 13 $k = 2$ degrees ($d \in \{12, 15, 20, 21, 28, 33, 35, 39, 44, 51, 52, 55, 65\}$), $L_{\min}^{\mathrm{any}}(d)$ matches the MMRV (2026) Table 1 upper bound $\ell_{2,d}$ with multiplicity-free minimal even-length witnesses in every case; at $d = 420$ (over all 419 variables, $0 \le v_a \le 14$, under symmetry breaking $v_1 \ge 1$), HiGHS MILP reports infeasibility for $L \le 14$ (`any` and `even`) and extracts an exact multiplicity-free odd-length witness of length $15$, yielding $L_{\min}^{\mathrm{any}}(420) = 15$ and $L_{\min}^{\mathrm{even}}(420) = 16$.
@@ -97,7 +97,8 @@ fermat-crt-qr-hodge-5p/
 ├── scripts/
 │   ├── verify_5p_theorem.py
 │   ├── verify_qp_family.py
-│   └── verify_frontier_witnesses.py
+│   ├── verify_frontier_witnesses.py
+│   └── verify_4prime_sharpness.py
 ├── paper/
 │   ├── main.tex               (complete Paper I manuscript: Theorems 1.1–1.3, Appendix A)
 │   └── claims_A_to_F_certificate.txt
@@ -144,9 +145,11 @@ fermat-crt-qr-hodge-5p/
 python -O scripts/verify_5p_theorem.py
 python -O scripts/verify_qp_family.py
 python -O scripts/verify_frontier_witnesses.py
+python -O scripts/verify_4prime_sharpness.py
 ```
 
 Expected final outputs:
 - `verify_5p_theorem.py`: `FINAL VERDICT: ALL PASSED`
 - `verify_qp_family.py`: `FINAL VERDICT: ALL QP & 4-PRIME FAMILY CHECKS PASSED` (verifies all 33 $(q, p)$ pairs and both 4-prime CRT–QR tuples in pure integer arithmetic)
 - `verify_frontier_witnesses.py`: `FINAL VERDICT: ALL FRONTIER WITNESS CHECKS PASSED` (verifies all 26 $k = 2$ minimal-length witnesses across 13 degrees and all 7 canonical complement-free $k = 4$ witnesses in pure integer arithmetic)
+- `verify_4prime_sharpness.py`: `FINAL VERDICT: 4-PRIME 32-DIVISIBILITY SHARPNESS VERIFIED` (verifies $h(-1{,}880{,}395) = 352 = 32 \cdot 11$ for $(5, 11, 179, 191)$ via both reduced binary quadratic forms and the direct Dirichlet character sum)

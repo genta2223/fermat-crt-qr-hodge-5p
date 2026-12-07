@@ -81,7 +81,9 @@ characters are given by $h(-qp)/4$, which independently recovers
 $h(-qp) \equiv 4 \pmod 8$; we obtain explicit root-of-unity constraints for
 normalized Jacobi sums, contrast with the even-level $d = 4p$ ($p \equiv 1 \pmod 8$)
 family, and extend the character-sum analysis to a four-prime transitive
-tournament family proving $32 \mid h(-qp_1p_2p_3)$.
+tournament family proving $32 \mid h(-qp_1p_2p_3)$---a power-of-$2$ bound that
+is sharp, as $(5, 11, 179, 191)$ ($d = 1{,}880{,}395$) has
+$h(-d) = 352 = 32 \cdot 11$.
 Our results concern formal character relations and explicit representatives of
 gap classes; they do not assert non-algebraicity of the associated Hodge
 classes.
@@ -123,13 +125,16 @@ class numbers. First, instead of $\gcd$-stratified sums, we use the parity
 functional $w_k$ supported on the $2$-torsion CRT subgroup $E_k(d)$ of
 residues congruent to $\pm 1$ modulo each minimal factor; this functional
 vanishes unconditionally on both standard relations and proper-modulus lifts,
-isolating the atomic component directly. Second, we minimize nonnegative
+isolating the atomic component directly whenever the induced functional is
+nonzero. Second, we minimize nonnegative
 representative length over the entire atomic class $\{w_k = 1\}$ rather than
 over a single fixed full-gap coset, separating unrestricted and even-length
 minima and reaching selected $k = 4$ minimal moduli. Third, we construct an
 explicit doubly infinite CRT--QR family $\eta_{q,p}$ detected by $w_2$, whose
 constituent characters have Hodge level exactly $h(-qp)/4$, together with a
-four-prime tournament analogue proving $32 \mid h(-qp_1p_2p_3)$.
+four-prime tournament analogue proving the sharp divisibility
+$32 \mid h(-qp_1p_2p_3)$ (with $(5, 11, 179, 191)$ giving $h(-1{,}880{,}395) = 352$,
+so $64 \nmid h(-d)$ in general).
 
 \subsection{Main results}
 
@@ -153,8 +158,8 @@ Define $w_k \colon R_d \to \F_2$ by $w_k(v) := \sum_{a \in E_k(d)} v_a \bmod 2$.
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item For every minimal modulus $d$, Aoki's standard lattice $\GAoki(d)$
   \cite[eq.~(9)]{Aoki2002}, the restricted lattice $\Grest(d)$ excluding
-  $x \equiv d/(2r) \pmod{d/r}$ for odd $r \mid d$ when $4 \mid d$, and our
-  lattice $\Gstd(d)$ satisfy
+  $x \equiv d/(2r) \pmod{d/r}$ for odd $r \mid d$ and $2x \equiv d/2 \pmod d$
+  for $r = 2$ when $4 \mid d$, and our lattice $\Gstd(d)$ satisfy
   \[
     \Grest(d) = \GAoki(d) = \Gstd(d) \cap B_d^{\mathrm{even}},
   \]
@@ -260,7 +265,9 @@ family for primes $p \equiv 1 \pmod 8$, where $\operatorname{level}(\alpha) = h(
 is always even, and extend the character-sum method to a four-prime transitive
 tournament family $(q, p_1, p_2, p_3)$ (Proposition~\ref{prop:4prime}), proving
 a four-value descent formula governed by $h(-qp_1p_2p_3)$ and $h(-qp_3)$ and
-deducing $32 \mid h(-qp_1p_2p_3)$ unconditionally.
+deducing $32 \mid h(-qp_1p_2p_3)$ unconditionally; Corollary~\ref{cor:4prime_sharp}
+shows that $32$ is best possible via $(5, 11, 179, 191)$
+($d = 1{,}880{,}395$, $h(-d) = 352 = 32 \cdot 11$).
 
 \subsection{Related work}
 \label{sec:related}
@@ -285,7 +292,8 @@ representatives $\xi_m$ in \cite[Prop.~9.1]{Aoki2002}. Our functional $w_k$
 differs from Aoki's $\gcd$-stratified coordinates in its support---the
 $2$-torsion CRT subgroup $E_k(d)$ rather than $\gcd$-strata---and is tailored
 to annihilate both $\Gstd(d)$ and $\Old_d$ uniformly for all even $k \ge 2$,
-yielding a direct detector of the atomic quotient $P_d^{\mathrm{even}}$.
+yielding a direct detector of the atomic quotient $P_d^{\mathrm{even}}$
+whenever the induced functional is nonzero.
 
 At $k = 2$, explicit parity invariants for individual fixed classes also
 appear in recent computational reports: the parity of residues of order $11$
@@ -318,8 +326,9 @@ nonnegative length equals signed $L^1$ length on any coset containing $D_d$;
 the substantive difference of our invariants $L_w^{\mathrm{any/even}}(d)$ lies
 in the minimization domain (the atomic class $\{w_k = 1\}$, allowing shifts by
 $\Old_d$) and the explicit separation of unrestricted and even-length minima.
-At $k = 4$, allowing $\Old_d$ shifts can strictly separate $L_w(d)$ from the
-length of a fixed full-gap class $\xi_d$.
+At $k = 4$, allowing $\Old_d$ shifts may separate $L_w(d)$ from the
+length of a fixed full-gap class $\xi_d$ (whether strict inequality occurs at
+$k = 4$ remains to be determined).
 
 For fixed $k = 2$ classes and their lifts, recent online reports have
 certified exact lower bounds: \cite{GCY2026} reports Lean-checked integer
@@ -348,10 +357,13 @@ the known gap orbit in \cite[Table~2]{MMRV2026} and
 proved; our contribution there is the uniform lattice and class-number
 framework. For the four-prime tournament family of
 Proposition~\ref{prop:4prime}, both our descent formula and standard R\'edei
-$4$-rank theory ($r_2 = 3$, $r_4 = 2$) yield $32 \mid h(-d)$, whereas whether
-the stated Legendre and quartic-at-$q$ hypotheses force $r_8 \ge 1$ (and hence
-$64 \mid h(-d)$) via higher R\'edei theory
-\cite{Lu2015,WuYue2007,JungYue2011,Stevenhagen2022} remains open
+$4$-rank theory ($r_2 = 3$, $r_4 = 2$) yield $32 \mid h(-d)$, and
+Corollary~\ref{cor:4prime_sharp} proves that $32$ is sharp via the explicit
+instance $(5, 11, 179, 191)$ ($h(-1{,}880{,}395) = 352 = 32 \cdot 11$,
+$r_8 = 0$), whereas $(5, 11, 59, 71)$ and $(5, 31, 59, 71)$ satisfy
+$64 \mid h(-d)$ ($r_8 \ge 1$). Determining the additional higher R\'edei-symbol
+criterion \cite{Lu2015,WuYue2007,JungYue2011,Stevenhagen2022} separating
+$r_8 = 0$ from $r_8 \ge 1$ within this family remains open
 (Problem~\ref{prob:redei}).
 
 \subsection{Organization}
@@ -467,16 +479,18 @@ We now distinguish three standard-lattice conventions for even $d$ ($4 \mid d$):
   generated by $D_d$, the odd-prime distribution elements
   $\sigma_{r,x} = \gamma_{r,x}$ for all $rx \not\equiv 0 \pmod d$, and the
   even-length $2$-distribution elements
-  $\sigma_{2,x} := e_x + e_{x+d/2} + e_{-2x} + e_{d/2}$ for
-  $2x \not\equiv 0, d/2 \pmod d$.
+  $\sigma_{2,x} := e_x + e_{x+d/2} + e_{-2x} + e_{d/2}$ for all
+  $2x \not\equiv 0 \pmod d$ (matching the indexing condition $px \not\equiv 0 \pmod d$
+  of \cite[eq.~(9)]{Aoki2002}).
   \item $\Grest(d) \subset \GAoki(d)$ (cf.\ \cite[Prop.~1.9, Rem.~2.1]{Jumagulov2026}):
-  the sublattice of $\GAoki(d)$ obtained by additionally restricting odd-prime
-  generators $\sigma_{r,x}$ to $(d/r)/\gcd(x, d/r) > 2$, i.e.\ excluding
-  $x \equiv d/(2r) \pmod{d/r}$.
+  the sublattice of $\GAoki(d)$ obtained by restricting odd-prime generators
+  $\sigma_{r,x}$ to $(d/r)/\gcd(x, d/r) > 2$ (excluding
+  $x \equiv d/(2r) \pmod{d/r}$) and $r = 2$ generators $\sigma_{2,x}$ to
+  $2x \not\equiv 0, d/2 \pmod d$ (excluding $x \equiv d/4 \pmod{d/2}$).
   \item $\Gstd(d) \subset B_d$: our lattice from Definition~\ref{def:lattices}(iii),
   using the three-term $r = 2$ generators
-  $\gamma_{2,x} = e_x + e_{x+d/2} + e_{-2x}$ (so
-  $\Gstd(d) \not\subset B_d^{\mathrm{even}}$ when $d$ is even).
+  $\gamma_{2,x} = e_x + e_{x+d/2} + e_{-2x}$ for all $2x \not\equiv 0 \pmod d$
+  (so $\Gstd(d) \not\subset B_d^{\mathrm{even}}$ when $d$ is even).
 \end{itemize}
 By contrast, \cite[Remark~4.6]{MMRV2026} adjoins $e_{d/2}$ directly to $D_d$
 when $d$ is even. Table~\ref{tab:conventions} summarizes these conventions, and
@@ -494,8 +508,8 @@ Feature & Aoki \cite{Aoki2002} & MMRV \cite{MMRV2026} & Present paper \\
 \midrule
 Ambient lattice & $B_d^{\mathrm{even}}$ & $B_d$ & $B_d$ and $B_d^{\mathrm{even}}$ \\
 Element $e_{d/2}$ & $2e_{d/2} \in D_d$ only & $e_{d/2} \in D_d$ & $2e_{d/2} \in D_d$, $e_{d/2} \in S_2 + D_d$ \\
-$r = 2$ relations & $\sigma_{2,x} = \gamma_{2,x} + e_{d/2}$ & $s_{2,x}$ ($e_{d/2} \in D_d$) & $\gamma_{2,x} = e_x + e_{x+d/2} + e_{-2x}$ \\
-Odd $r$, $x \equiv \frac{d}{2r}$ & in eq.~(9) (excl.\ in $\Grest$) & via $G_d$-closure & included ($\gamma_{r,d/(2r)} \in D_d$) \\
+$r = 2$ ($2x \not\equiv 0$) & $\sigma_{2,x} = \gamma_{2,x} + e_{d/2}$ & $s_{2,x}$ ($e_{d/2} \in D_d$) & $\gamma_{2,x} = e_x + e_{x+d/2} + e_{-2x}$ \\
+$x \equiv \frac{d}{2r}$ (incl.\ $r=2$) & in eq.~(9) (excl.\ in $\Grest$) & via $G_d$-closure & included (lies in $D_d$ for $r$ odd) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -508,7 +522,8 @@ pairwise coprime).
   \item If $d$ is odd, then $B_d^{\mathrm{even}} = B_d$ and
   $\Grest(d) = \GAoki(d) = \Gstd(d)$.
   \item If $4 \mid d$, then every odd-prime generator $\gamma_{r,x}$ with
-  $x \equiv d/(2r) \pmod{d/r}$ lies in $D_d$, so $\Grest(d) = \GAoki(d)$.
+  $x \equiv d/(2r) \pmod{d/r}$ and every $r = 2$ generator $\sigma_{2,x}$ with
+  $2x \equiv d/2 \pmod d$ lies in $D_d$, so $\Grest(d) = \GAoki(d)$.
   Moreover,
   \[
     \Gstd(d) = \GAoki(d) + \Z e_{d/2}
@@ -543,15 +558,22 @@ $r-1-j$ sum to $d$:
 Hence
 \[
   \gamma_{r, d/(2r)}
-  = \sum_{j=0}^{(r-3)/2} \delta_{(2j+1)\frac{d}{2r}} + 2e_{d/2} \in D_d,
+  = \sum_{j=0}^{(r-3)/2} \delta_{(2j+1)\frac{d}{2r}} + 2e_{d/2} \in D_d.
 \]
-which proves $\Grest(d) = \GAoki(d)$.
+Likewise, for $r = 2$, any residue $x$ with $2x \equiv d/2 \pmod d$ satisfies
+$x \equiv d/4 \pmod{d/2}$ ($x \in \{d/4, 3d/4\}$), and the excluded generator
+\[
+  \sigma_{2, d/4}
+  = e_{d/4} + e_{3d/4} + e_{d/2} + e_{d/2}
+  = \delta_{d/4} + 2e_{d/2}
+  = \delta_{d/4} + \delta_{d/2} \in D_d
+\]
+also lies in $D_d$. This proves $\Grest(d) = \GAoki(d)$.
 
-Next, for $r = 2$ we have $\gamma_{2,x} = \sigma_{2,x} - e_{d/2}$ whenever
-$2x \not\equiv 0, d/2 \pmod d$. At $x = d/4$ (and similarly $x = 3d/4$),
+Next, for all $x$ with $2x \not\equiv 0 \pmod d$ we have
+$\gamma_{2,x} = \sigma_{2,x} - e_{d/2}$. In particular, at $x = d/4$,
 $\gamma_{2,d/4} = e_{d/4} + e_{3d/4} + e_{d/2} = \delta_{d/4} + e_{d/2}$, so
-$e_{d/2} = \gamma_{2,d/4} - \delta_{d/4} \in \Gstd(d)$, while
-$\sigma_{2,d/4} = \delta_{d/4} + 2e_{d/2} \in D_d$. Thus
+$e_{d/2} = \gamma_{2,d/4} - \delta_{d/4} \in \Gstd(d)$. Thus
 $\Gstd(d) = \GAoki(d) + \Z e_{d/2}$.
 
 Now let $v = u + c e_{d/2} \in \Gstd(d) \cap B_d^{\mathrm{even}}$ with
@@ -666,13 +688,12 @@ that $w_k$ descends to a well-defined homomorphism
 $\overline{w}_k \colon P_d^{\mathrm{even}} \to \F_2$. By Aoki's structure
 theorem \cite[Thm.~3.1]{Aoki2002} and Lemma~\ref{lem:convention}, for a
 minimal modulus $d = \prod_{i=1}^{k} m_i$ with $k \ge 2$ even, the full gap
-group $B_d^{\mathrm{even}} / \GAoki(d)$ is an elementary abelian $2$-group of
-$\F_2$-dimension $N = 2^{k-1} - 1$, generated by the lifts of $\xi_e$ over the
-$N = \sum_{j \ge 2\text{ even}} \binom{k}{j}$ divisors $e \mid d$ formed by
-even-cardinality subsets of $\{m_1, \dots, m_k\}$. Quotienting out the
-proper-divisor lifts $\Old_d$ annihilates every generator with $e < d$, so
-$P_d^{\mathrm{even}}$ is generated by at most one element of order~$2$, i.e.\
-$|P_d^{\mathrm{even}}| \le 2$.
+group $B_d^{\mathrm{even}} / \GAoki(d)$ is an elementary abelian $2$-group
+generated by the lifted classes $i_{e,d}(\xi_e)$ over divisors $e \mid d$ with
+$\tilde\mu(e) = 1$. Every generator attached to a proper divisor $e < d$ lies
+in $\Old_d$ and therefore vanishes in $P_d^{\mathrm{even}}$; hence
+$P_d^{\mathrm{even}}$ is generated by at most the single class corresponding to
+$e = d$ itself, and exponent~$2$ gives $|P_d^{\mathrm{even}}| \le 2$.
 
 Conversely, if $B_d$ contains an integral element $v$ with $w_k(v) = 1$
 (which holds in particular whenever $\xi_{d,1}$ admits a $2$-local non-unit
@@ -718,9 +739,9 @@ Whenever $\overline{w}_k \colon P_d^{\mathrm{even}} \xrightarrow{\sim} \F_2$
 is an isomorphism (Theorem~\ref{thm:A}(iii)), we have
 $L_{\mathrm{atom}}(d) = L_w^{\mathrm{any}}(d)$. In contrast, for $k \ge 4$ the
 full gap group $B_d / \Gstd(d)$ contains nontrivial old classes from $\Old_d$,
-so $L_w^{\mathrm{any}}(d) = \min_{c \in \{w_k = 1\}} L_{\mathrm{class}}(c)$ can
-be strictly smaller than $L_{\mathrm{class}}([\xi_d])$ for a fixed generator
-class $\xi_d$.
+so $L_w^{\mathrm{any}}(d) = \min_{c \in \{w_k = 1\}} L_{\mathrm{class}}(c)$ may
+be smaller than $L_{\mathrm{class}}([\xi_d])$ for a fixed generator class
+$\xi_d$ (whether strict inequality occurs at $k = 4$ remains to be determined).
 
 \begin{proposition}[Exact rounding identity]
 \label{prop:rounding}
@@ -1046,7 +1067,8 @@ stabilizer is $\{1\}$.
 
 \subsection{Dirichlet character expansion and class-number formula}
 
-Recall that for any Dirichlet character $\theta$ modulo $d$ induced by a
+Recall that for any odd Dirichlet character $\theta$ modulo $d$
+($\theta(-1) = -1$) induced by a
 primitive character $\theta^*$ of conductor $f = \operatorname{cond}(\theta^*)$,
 the first generalized Bernoulli number
 $B_{1,\theta} := \frac{1}{d}\sum_{x=1}^{d-1} x\,\theta(x)$ satisfies the
@@ -1170,8 +1192,11 @@ $\widetilde{\jmath}(\eta_{q,p}) = A / \ell^{L/2} \in \Q(\zeta_d)$.
 
 Fix the prime ideal $\mathfrak{P} \mid \ell$ in $\Z[\zeta_d]$ corresponding
 to $\chi$ via the Teichm\"uller normalization (so that $\chi^{-1}$ agrees with
-the residue character at $\mathfrak{P}$). By Stickelberger's theorem, for every
-$u \in U_d$,
+the residue character at $\mathfrak{P}$). Since $\ell \equiv 1 \pmod d$ is
+unramified in $\Q(\zeta_d)$, $v_{\sigma_u^{-1}(\mathfrak{P})}(\ell) = 1$;
+moreover, because $A \in \Z[\zeta_d]$, the Stickelberger valuation of $A$ in
+$\Q(\zeta_d,\zeta_\ell)$ restricts directly to the discrete valuation on
+$\Q(\zeta_d)$, yielding for every $u \in U_d$,
 \[
   v_{\sigma_u^{-1}(\mathfrak{P})}(A) = q_u(\eta_{q,p}) = \frac{L}{2},
 \]
@@ -1213,11 +1238,11 @@ $g_q = 2$ ($H_{13} = \{1, 3, 9\}$, $A_{13} = \{1, 2, 3, 5, 6, 9\}$):
 \begin{itemize}
   \item For $(q,p) = (13,3)$ ($d = 39$, $L = 6$, $\ell = 79$, $g_\ell = 3$),
   $\eta_{13,3} = \{1, 16, 19, 22, 28, 31\}$ gives
-  $\widetilde{\jmath}(\eta_{13,3}) \approx 0.500000000000000 - 0.866025403784438i = \zeta_6^5 \in \mu_6$
-  (error $8.08 \times 10^{-16}$).
+  $\widetilde{\jmath}(\eta_{13,3}) \approx 0.500000000000000 - 0.866025403784438i$,
+  which lies within $8.08 \times 10^{-16}$ of $\zeta_6^5 \in \mu_6$.
   \item For $(q,p) = (13,79)$ ($d = 1027$, $L = 234$, $\ell = 6163$,
-  $g_\ell = 3$), $\widetilde{\jmath}(\eta_{13,79}) \approx -1.000000000000006 + 7.06 \times 10^{-14}i = -1 \in \{\pm 1\}$
-  (error $7.07 \times 10^{-14}$).
+  $g_\ell = 3$), $\widetilde{\jmath}(\eta_{13,79}) \approx -1.000000000000006 + 7.06 \times 10^{-14}i$,
+  which lies within $7.07 \times 10^{-14}$ of $-1 \in \{\pm 1\}$.
 \end{itemize}
 All $33$ distinct pairs $(q,p)$ with $q \in \{5, 13, 29, 37, 53, 61\}$ in
 \texttt{frontier\_qp\_doubly\_infinite\_scan.json} are independently verified
@@ -1316,6 +1341,7 @@ $q = 5$ (in which case $(p_1/5)_4 = 1 \implies p_1 \equiv 1 \pmod 5 \implies 5 \
 Modulo $p_i$, either $p_i > 3$ (so $\sum_{y \in \QR_{p_i}} y \equiv 0 \pmod{p_i}$)
 or $p_i = 3$ (in which case $(3/q) = 1 \implies q \equiv 1 \pmod 3 \implies 3 \mid (q-1)/4$).
 Hence $\sum_{a \in \alpha_0} a \equiv 0 \pmod d$, so $q_u(\alpha_0) \in \Z$.
+The same holds for $\alpha_1$, since $\alpha_1$ is a unit multiple of $\alpha_0$.
 As in Lemma~\ref{lem:qp_orbit}(ii), $\supp(\eta) \cap E_4(d) = \{1\}$, giving
 $w_4(\eta) = 1$.
 
@@ -1351,8 +1377,12 @@ on $U_d$ produces $32$ characters $\theta$:
 Multiplying by $32$ yields \eqref{eq:4prime_descent}. Choosing $u_0 \in U_d$
 with $u_0 \equiv g_q \pmod q$ and $u_0 \equiv 1 \pmod{p_1p_2p_3}$ negates both
 $\chi_{-d}$ and $\chi_{-qp_3}$, giving $q_u(\alpha_1) = m - q_u(\alpha_0)$ and
-hence $\eta \in B_d^{\mathrm{even}}$ and
-$\operatorname{level}(\alpha_0) = h(-d)/16 + h(-qp_3)/4$.
+hence $\eta \in B_d^{\mathrm{even}}$. Moreover, since $\chi_{-d}$ (conductor
+$d$) and $\chi_{-qp_3}$ (conductor $qp_3$) are distinct nontrivial quadratic
+characters, the map $U_d \to \{\pm 1\}^2$, $u \mapsto (\chi_{-d}(u), \chi_{-qp_3}(u))$,
+is surjective and realizes all four sign pairs; consequently
+$\operatorname{level}(\alpha_0) = \max_{u \in U_d} |2q_u(\alpha_0) - m|
+= h(-d)/16 + h(-qp_3)/4$.
 
 (iii) By~(i), $32\,q_u(\alpha_0) \equiv 0 \pmod{32}$. Since $m$ is odd,
 $16m \equiv 16 \pmod{32}$. Since $(q, p_3)$ satisfies the hypotheses of
@@ -1364,14 +1394,53 @@ $16m - 4\,h(-qp_3)\chi_{-qp_3}(u) \equiv 0 \pmod{32}$, and
 whence $32 \mid h(-d)$.
 \end{proof}
 
+\begin{corollary}[Sharpness of $32 \mid h(-d)$]
+\label{cor:4prime_sharp}
+The $2$-power divisibility $32 \mid h(-d)$ in
+Proposition~\ref{prop:4prime}\textup{(iii)} is sharp: the quadruple
+$(q, p_1, p_2, p_3) = (5, 11, 179, 191)$ satisfies all hypotheses of
+\eqref{eq:4prime_hyp}, with $d = 1{,}880{,}395$, $m = 42{,}275$,
+$h(-955) = 4$, and
+\[
+  h(-1{,}880{,}395) = 352 = 32 \cdot 11,
+  \qquad
+  \operatorname{level}(\alpha_0) = \frac{352}{16} + \frac{4}{4} = 23.
+\]
+In particular, $v_2(h(-d)) = 5$ ($64 \nmid h(-d)$), and combining with
+$r_2 = 3$ and $r_4 = 2$ (Remark~\ref{rem:4prime_redei}) gives
+$r_8(\Cl(\Q(\sqrt{-d}))) = 0$ and
+\[
+  \Cl\bigl(\Q(\sqrt{-1{,}880{,}395})\bigr)_{(2)}
+  \cong \Z/4\Z \times \Z/4\Z \times \Z/2\Z.
+\]
+\end{corollary}
+
+\begin{proof}
+One checks directly that $5, 11, 179, 191$ are prime with $11 \equiv 191 \equiv 1 \pmod 5$,
+$179 \equiv 4 \pmod 5$ (giving $(11/5)_4 = (191/5)_4 = +1$ and
+$(179/5)_4 = -1$), and $(179/11) = (3/11) = +1$, $(191/11) = (4/11) = +1$,
+$(191/179) = (12/179) = (3/179) = +1$. Both enumeration of reduced primitive
+positive-definite binary quadratic forms of discriminant $-1{,}880{,}395$ and
+direct evaluation of the Dirichlet character sum
+$-\sum_{x=1}^{d-1} x\,\chi_{-d}(x) = 661{,}899{,}040 = 352\,d$ give
+$h(-1{,}880{,}395) = 352 = 2^5 \cdot 11$ (independently verified in
+\texttt{scripts/verify\_4prime\_sharpness.py}). Since an abelian $2$-group of
+order $2^5$ with $2$-rank $r_2 = 3$ and $4$-rank $r_4 = 2$ has
+$\sum_{j \ge 1} r_{2^j} = 5 = r_2 + r_4$, it satisfies $r_8 = 0$ and is
+isomorphic to $\Z/4\Z \times \Z/4\Z \times \Z/2\Z$.
+\end{proof}
+
 \begin{remark}[R\'edei $4$-rank check and computed instances]
 \label{rem:4prime_redei}
 The divisibility $32 \mid h(-d)$ of Proposition~\ref{prop:4prime}(iii) also
 agrees with classical R\'edei theory. Ordering the prime discriminants as
-$(D_0, D_1, D_2, D_3) = (q, -p_1, -p_2, -p_3)$, the pairwise symbols satisfy
-$(-p_j/p_i) = -(p_j/p_i) = -1$ for $1 \le i < j \le 3$, $(-p_i/p_j) = +1$ for
-$i < j$, and all symbols involving $q$ equal $+1$. With row sums normalized to
-$0 \bmod 2$, the $\F_2$-R\'edei matrix is
+$(D_0, D_1, D_2, D_3) = (q, -p_1, -p_2, -p_3)$ with $(p_0, p_1, p_2, p_3) = (q, p_1, p_2, p_3)$,
+the pairwise symbols satisfy $(-p_j/p_i) = -(p_j/p_i) = -1$ for
+$1 \le i < j \le 3$, $(-p_i/p_j) = +1$ for $i < j$, and all symbols involving
+$q$ equal $+1$. Writing $[a/p] \in \F_2$ for the additive Legendre symbol
+($+1 \mapsto 0$, $-1 \mapsto 1$), the $\F_2$-R\'edei matrix $R = (R_{ij})_{0 \le i,j \le 3}$
+defined by $R_{ij} = [D_j / p_i]$ for $i \ne j$ and diagonal entries $R_{ii}$
+chosen so that each row sums to $0 \bmod 2$ is
 \[
   R = \begin{pmatrix}
     0 & 0 & 0 & 0 \\
@@ -1392,8 +1461,9 @@ In the two smallest computed instances satisfying \eqref{eq:4prime_hyp},
 \end{itemize}
 equation~\eqref{eq:4prime_descent} holds across all $32$ cosets (verified in
 \texttt{scripts/verify\_qp\_family.py}), and in both cases $64 \mid h(-d)$
-($r_8 \ge 1$). Whether \eqref{eq:4prime_hyp} always forces $r_8 \ge 1$ is left
-as Problem~\ref{prob:redei}.
+($r_8 \ge 1$), whereas $(5, 11, 179, 191)$ in Corollary~\ref{cor:4prime_sharp}
+realizes $r_8 = 0$. Characterizing the split between $r_8 = 0$ and
+$r_8 \ge 1$ within \eqref{eq:4prime_hyp} is posed as Problem~\ref{prob:redei}.
 \end{remark}
 
 % =====================================================================
@@ -1403,20 +1473,19 @@ as Problem~\ref{prob:redei}.
 
 We collect four concrete problems left open by the results of this paper.
 
-\begin{problem}[Higher $2$-rank and $64 \mid h(-d)$ in the four-prime tournament family]
+\begin{problem}[Eight-rank splitting criterion in the four-prime tournament family]
 \label{prob:redei}
 Let $(q, p_1, p_2, p_3)$ satisfy the four-prime tournament hypotheses
 \eqref{eq:4prime_hyp}, and set $d := qp_1p_2p_3$. Proposition~\ref{prop:4prime}
-(and independently the R\'edei $4$-rank computation of
-Remark~\ref{rem:4prime_redei}, giving $r_2 = 3$ and $r_4 = 2$) establishes
-$32 \mid h(-d)$ unconditionally, and both computed instances in
-Remark~\ref{rem:4prime_redei} satisfy the stronger divisibility
-$64 \mid h(-d)$. We do not establish whether \eqref{eq:4prime_hyp} always
-forces $r_8(\Cl(\Q(\sqrt{-d}))) \ge 1$ (and hence $64 \mid h(-d)$): does
-R\'edei reciprocity collapse the governing trilinear R\'edei symbols
-\cite{Stevenhagen2022} (cf.\ \cite{Lu2015,WuYue2007,JungYue2011}) to the
-pairwise Legendre and quartic-at-$q$ data in \eqref{eq:4prime_hyp}, or do
-counterexamples with $v_2(h(-d)) = 5$ exist?
+and Remark~\ref{rem:4prime_redei} show that $r_2(\Cl(\Q(\sqrt{-d}))) = 3$ and
+$r_4(\Cl(\Q(\sqrt{-d}))) = 2$ (hence $32 \mid h(-d)$) hold uniformly across the
+family, while Corollary~\ref{cor:4prime_sharp} and Remark~\ref{rem:4prime_redei}
+demonstrate that both $r_8 = 0$ (e.g.\ $(5, 11, 179, 191)$, $h(-d) = 352$) and
+$r_8 \ge 1$ (e.g.\ $(5, 11, 59, 71)$, $h(-d) = 64$, and $(5, 31, 59, 71)$,
+$h(-d) = 768$) occur. Determine the explicit additional R\'edei-symbol (or
+governing-field splitting) condition \cite{Stevenhagen2022}
+(cf.\ \cite{Lu2015,WuYue2007,JungYue2011}) that separates $r_8 = 0$ from
+$r_8 \ge 1$ within the tournament family \eqref{eq:4prime_hyp}.
 \end{problem}
 
 \begin{problem}[Certified rational lower bounds at $k = 4$]
@@ -1444,15 +1513,25 @@ $\ell_{2,d}(\xi_d)$.
 
 \begin{problem}[General $2$-local lifting and comparison with Aoki's parity coordinates]
 \label{prob:general_lift}
-Outside the restricted family $\mathcal{L}$ where Aoki \cite[Prop.~9.1]{Aoki2002}
-constructs explicit integral representatives $\xi_m$, give a uniform proof
-that for every minimal modulus $d = \prod_{i=1}^{k} m_i$ with $k \ge 2$ even,
-the primitive CRT part $\xi_{d,1}$ admits a $2$-local non-unit Hodge
-correction in $\Z_{(2)}$ (rendering Theorem~\ref{thm:A}(iii) unconditional for
-all even $k$). Furthermore, extend or adapt Aoki's $\gcd$-stratified parity
-coordinates \cite[Thm.~9.2]{Aoki2002} to general minimal moduli and determine
-their explicit relationship to the CRT-supported functionals $w_k$ introduced
-here.
+For squarefree moduli $d \in \mathcal{L}_0$ with $\mu(d) = 1$, Aoki
+\cite[Prop.~9.1]{Aoki2002} constructs explicit integral gap representatives
+$\xi_d$ lifting CRT products of quadratic-residue half-sets. For general
+minimal moduli $d = \prod_{i=1}^{k} m_i$ with $k \ge 2$ even (including even
+moduli $4 \mid d$ and primes $m_i \equiv 1 \pmod 4$), two distinct $2$-local
+lifting questions arise in Lemma~\ref{lem:even_2local}\textup{(ii)}:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Existential lifting} (sufficient to make Theorem~\ref{thm:A}\textup{(iii)}
+  unconditional for all even $k$): prove that for every minimal modulus $d$,
+  \emph{there exists} a choice of balanced half-sets $C_{m_i} \subset U_{m_i}$
+  ($1 \in C_{m_i}$, $U_{m_i} = C_{m_i} \sqcup (-C_{m_i})$) whose CRT indicator
+  $\xi_{d,1}$ admits a non-unit Hodge correction in $\Z_{(2)}^{d-1}$.
+  \item \emph{Universal lifting}: determine whether $\xi_{d,1}$ admits a
+  $\Z_{(2)}$-integral non-unit Hodge correction for \emph{every} choice of
+  balanced half-sets $C_{m_i} \subset U_{m_i}$.
+\end{enumerate}
+Furthermore, extend or adapt Aoki's $\gcd$-stratified parity coordinates
+\cite[Thm.~9.2]{Aoki2002} to general minimal moduli and determine their
+explicit relationship to the CRT-supported functionals $w_k$ introduced here.
 \end{problem}
 
 % =====================================================================
@@ -1474,7 +1553,7 @@ protected by SHA-256 manifests (\texttt{CHECKSUMS.sha256}).
 \subsection{Independent standard-library Python verifiers}
 
 To separate numerical/MILP discovery from mathematical verification, all exact
-integer claims are verified by two standalone scripts using only the Python
+integer claims are verified by three standalone scripts using only the Python
 standard library (zero third-party dependencies, zero \texttt{assert}
 statements, tested under both \texttt{python} and \texttt{python -O} with
 exit code~$0$):
@@ -1515,6 +1594,17 @@ exit code~$0$):
     complementary pairs and $w_4(\eta) = 1$ (giving $18$ minimal moduli in
     total with independently verified integer witnesses).
   \end{itemize}
+  \item \texttt{scripts/verify\_4prime\_sharpness.py}:
+  \begin{itemize}
+    \item Independently verifies Corollary~\ref{cor:4prime_sharp} at
+    $(q, p_1, p_2, p_3) = (5, 11, 179, 191)$ ($d = 1{,}880{,}395$,
+    $m = 42{,}275$), checking all tournament and quartic-at-$q$ hypotheses in
+    \eqref{eq:4prime_hyp} and computing $h(-1{,}880{,}395) = 352 = 32 \cdot 11$
+    ($64 \nmid h(-d)$) and $h(-955) = 4$ by two independent exact integer
+    methods: (A)~enumeration of reduced primitive positive-definite binary
+    quadratic forms, and (B)~direct summation of the Dirichlet character sum
+    $-\sum_{x=1}^{d-1} x\,\chi_{-d}(x) = 661{,}899{,}040 = 352\,d$.
+  \end{itemize}
 \end{enumerate}
 
 \subsection{Evidence-level separation and key artifacts}
@@ -1523,8 +1613,10 @@ We maintain a strict separation between four evidence levels:
 \begin{itemize}
   \item \emph{Exact integer verification}: all witness upper bounds in
   Tables~\ref{tab:k2_survey} and~\ref{tab:k4_witnesses} ($18$ minimal moduli),
-  all $33$ pairs of the $(q,p)$ family, and both $4$-prime tournament instances
-  are verified in arbitrary-precision integer arithmetic.
+  all $33$ pairs of the $(q,p)$ family, both $4$-prime tournament instances in
+  Remark~\ref{rem:4prime_redei}, and the sharpness counterexample
+  $(5, 11, 179, 191)$ in Corollary~\ref{cor:4prime_sharp} are verified in
+  arbitrary-precision integer arithmetic.
   \item \emph{Floating-point numerical check}: the two $q = 13$ normalized
   Jacobi-sum checks in \S\ref{sec:families} are recorded at full IEEE-754
   double precision with explicit primitive roots ($g_q = 2$, $g_\ell = 3$) and
